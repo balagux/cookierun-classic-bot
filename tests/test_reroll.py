@@ -33,7 +33,7 @@ def _make_bot(**kwargs):
     bot._taps = []
     bot._sleeps = []
 
-    def fake_tap(x, y, after=0.45):
+    def fake_tap(x, y, after=0.45, quiet=False):
         bot._taps.append((int(x), int(y)))
 
     def fake_sleep(seconds):
@@ -73,7 +73,12 @@ class RerollBudgetTests(unittest.TestCase):
         self.assertEqual(bot._taps, [reroll.COORDS["hatch_s_egg_btn"]])
         self.assertTrue(bot.awaiting_pet_result)
         self.assertEqual(bot.pet_pulls, 0)
-        # Swallowed hatch tap: still on overlay -> retry same pull, no extra count.
+        # First overlay frame after the tap: could be animation latency -> wait.
+        bot._handle_hatch_overlay(object(), None)
+        self.assertEqual(len(bot._taps), 1)
+        self.assertEqual(bot.pet_pulls, 0)
+        # Still on the overlay on the second frame -> tap was swallowed:
+        # retry the pull, still without counting it.
         bot._handle_hatch_overlay(object(), None)
         self.assertEqual(len(bot._taps), 2)
         self.assertEqual(bot.pet_pulls, 0)
@@ -191,6 +196,39 @@ class RerollTreasureTests(unittest.TestCase):
         bank.target_scores["target_sour_soda"] = 0.85
         bot._read_targets(np.zeros((720, 1280, 3), dtype=np.uint8))
         self.assertTrue(bot.sour_found)
+
+    def test_delete_confirm_taps_quietly_and_logs_waiting(self):
+        bot = _make_bot()
+        bot.phase = "deleting"
+        for _ in range(3):
+            bot.delete_confirm_taps += 1
+            bot._tap(*reroll.COORDS["delete_confirm_btn"], after=0.7, quiet=True)
+        self.assertEqual(
+            bot._taps, [reroll.COORDS["delete_confirm_btn"]] * 3
+        )
+
+    def test_pet_phase_back_on_clean_menu_retries_pet_button(self):
+        bot = _make_bot()
+        bot.phase = "pet"
+        bot.mainmenu_streak = 2
+        bot.mainmenu_since = 0.0  # long ago -> ready
+        bot._handle_main_menu()
+        self.assertEqual(bot._taps, [reroll.COORDS["main_pet_btn"]])
+
+    def test_onboarding_waits_for_stable_main_menu_before_leaving(self):
+        import time as _time
+        bot = _make_bot()
+        bot.phase = "onboarding"
+        bot.nickname_done = True
+        bot.mainmenu_streak = 2
+        bot.mainmenu_since = _time.monotonic()  # just appeared -> transient gap
+        bot._handle_main_menu()
+        self.assertEqual(bot.phase, "onboarding")
+        self.assertEqual(bot._taps, [])
+        bot.mainmenu_since = _time.monotonic() - 10.0
+        bot._handle_main_menu()
+        self.assertEqual(bot.phase, "pet")
+        self.assertEqual(bot._taps, [reroll.COORDS["main_pet_btn"]])
 
     def test_login_failure_popup_backs_off_and_retries_login(self):
         bot = _make_bot()

@@ -471,6 +471,7 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
             "mail": ("mail", "#FFFFFF", 17),
             "heart_big": ("heart", "#FFFFFF", 27),
             "mail_big": ("mail", "#FFFFFF", 27),
+            "friends_big": ("group", "#FFFFFF", 27),
             "play_big": ("play", "#FFFFFF", 24),
             "relay": ("refresh", "#E79631", 18),
             "boost": ("gift", "#E79631", 18),
@@ -528,6 +529,7 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
             "mail": ("bc_main_ranking_mail.png", (24, 18)),
             "heart_big": ("reward_icon_heart_medium.png", (46, 38)),
             "mail_big": ("crg_main_mailbox_cell_accept.png", (52, 33)),
+            "friends_big": ("crg_btn_icon_go_friends.png", (46, 44)),
             "gift": ("btn_sendgift_icon.png", (28, 25)),
 
             # Mystery Box variants: C=wood, B=silver, A=gold, S=special/rainbow.
@@ -665,14 +667,14 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
 
     def _game_action_card(
         self, parent, column, title, subtitle, icon_key, accent, shadow,
-        command, button_text, button_sprite,
+        command, button_text, button_sprite, row=1, columns=2,
     ):
         """Game-menu action card with centered artwork and native button art."""
         shell = ctk.CTkFrame(parent, height=164, corner_radius=18, fg_color=shadow)
         shell.grid(
-            row=1, column=column, sticky="nsew",
-            padx=(12, 5) if column == 0 else ((5, 12) if column == 2 else (5, 5)),
-            pady=(0, 13),
+            row=row, column=column, sticky="nsew",
+            padx=(12, 5) if column == 0 else ((5, 12) if column == columns - 1 else (5, 5)),
+            pady=(0, 10),
         )
         shell.grid_propagate(False)
         card = ctk.CTkFrame(
@@ -693,7 +695,12 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
             card, text=subtitle, text_color=MUTED, font=self._font(8), anchor="center"
         ).pack(fill="x", padx=10, pady=(0, 4))
 
-        small_icon_key = "heart" if icon_key == "heart_big" else "mail"
+        if icon_key == "heart_big":
+            small_icon_key = "heart"
+        elif icon_key == "friends_big":
+            small_icon_key = "nav_friends"
+        else:
+            small_icon_key = "mail"
         button = GameSpriteButton(
             card, self._game_sprite(button_sprite, accent), button_text, command,
             width=174, height=34, canvas_bg=CARD,
@@ -963,21 +970,25 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
         # High-frequency actions use full game-menu cards with icon medallions.
         quick_actions = ctk.CTkFrame(body, corner_radius=18, fg_color="#FFF0D8", border_width=1, border_color="#F0D2A9")
         quick_actions.grid(row=1, column=0, sticky="ew", pady=(0, 10))
-        quick_actions.grid_columnconfigure((0, 1, 2), weight=1, uniform="quick_action")
+        quick_actions.grid_columnconfigure((0, 1), weight=1, uniform="quick_action")
         ctk.CTkLabel(quick_actions, text="QUICK ACTIONS", text_color="#9C6B35", font=self._font(9, "bold"), anchor="w").grid(
-            row=0, column=0, columnspan=3, sticky="ew", padx=14, pady=(10, 6)
+            row=0, column=0, columnspan=2, sticky="ew", padx=14, pady=(10, 6)
         )
         self.send_hearts_button = self._game_action_card(
             quick_actions, 0, "ส่งหัวใจ", "Friends leaderboard", "heart_big",
-            MINT, "#287B60", self._send_hearts, "SEND HEARTS", "send"
+            MINT, "#287B60", self._send_hearts, "SEND HEARTS", "send", row=1
         )
         self.mailbox_hearts_button = self._game_action_card(
             quick_actions, 1, "Mailbox", "รับ / ส่งหัวใจ", "mail_big",
-            BERRY, "#A74963", self._send_mailbox_hearts, "OPEN MAILBOX", "mail"
+            BERRY, "#A74963", self._send_mailbox_hearts, "OPEN MAILBOX", "mail", row=1
         )
         self.reroll_button = self._game_action_card(
-            quick_actions, 2, "รีโรล", "ลบไอดี + สุ่มใหม่", "boost",
-            SKY, "#2E6E9E", self._start_reroll, "REROLL", "blue"
+            quick_actions, 0, "รีโรล", "ลบไอดี + สุ่มใหม่", "boost",
+            SKY, "#2E6E9E", self._start_reroll, "REROLL", "blue", row=2
+        )
+        self.add_friends_button = self._game_action_card(
+            quick_actions, 1, "เพิ่มเพื่อนออโต้", "เพื่อนใหม่ + คำขอเป็นเพื่อน", "friends_big",
+            PURPLE, "#A9611F", self._start_add_friends, "ADD FRIENDS", "send", row=2
         )
 
         settings_row = ctk.CTkFrame(body, fg_color="transparent")

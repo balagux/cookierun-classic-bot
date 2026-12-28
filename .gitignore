@@ -177,6 +177,7 @@ pyrightconfig.json
 
 debug_screens/
 reroll_results/
+friends_results/
 recordings/
 gui_settings.json
 installer/*.exe

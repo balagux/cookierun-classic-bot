@@ -49,6 +49,7 @@ def build_parser():
     mode.add_argument("--send-hearts", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--mailbox-hearts", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--reroll", action="store_true", help="reroll accounts until the target pet and treasures are obtained")
+    mode.add_argument("--add-friends", action="store_true", help="send friend requests to recommended players automatically")
     mode.add_argument("--check-connection", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--check-ready", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--check-ocr-runtime", action="store_true", help=argparse.SUPPRESS)
@@ -62,6 +63,7 @@ def build_parser():
     parser.add_argument("--keep-relic-parts", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--no-humanize", action="store_true", help="disable human-like timing and breaks")
     parser.add_argument("--reroll-max-cycles", type=int, default=0, help=argparse.SUPPRESS)
+    parser.add_argument("--friend-max-requests", type=int, default=0, help=argparse.SUPPRESS)
     parser.add_argument("--max-runs", type=int, default=0, help=argparse.SUPPRESS)
     return parser
 
@@ -191,6 +193,20 @@ def main(argv=None):
             return 0 if success else 2
         except Exception as exc:
             print(f"❌ Reroll stopped safely: {exc}")
+            return 1
+
+    if args.add_friends:
+        try:
+            from auto_friends import run_add_friends
+
+            run_add_friends(
+                device_ip=args.device_ip,
+                device_port=args.device_port,
+                max_requests=max(0, args.friend_max_requests),
+            )
+            return 0
+        except Exception as exc:
+            print(f"❌ Auto add-friends stopped safely: {exc}")
             return 1
 
     if args.console:

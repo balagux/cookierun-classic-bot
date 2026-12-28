@@ -243,6 +243,8 @@ class RerollBot:
         self.phase = "boot"
         self.success = False
         self.mainmenu_streak = 0
+        self.mainmenu_since = None
+        self.delete_confirm_taps = 0
 
     # ------------------------------------------------------------------ state
     def _reset_cycle_state(self):
@@ -259,6 +261,7 @@ class RerollBot:
         self.nickname_done = False
         self.unknown_streak = 0
         self.login_failures = 0
+        self.hatch_wait_frames = 0
 
     @property
     def crystals_left(self):
@@ -276,8 +279,9 @@ class RerollBot:
     def _pause(self, lo=0.32, hi=0.6):
         self._sleep(random.uniform(lo, hi))
 
-    def _tap(self, x, y, after=0.45):
-        log(f"tap ({int(x)}, {int(y)})")
+    def _tap(self, x, y, after=0.45, quiet=False):
+        if not quiet:
+            log(f"tap ({int(x)}, {int(y)})")
         adb.device_tap(self.ip, self.port, int(x), int(y))
         self._sleep(after)
 
@@ -441,17 +445,27 @@ class RerollBot:
             state, hit = self.classify(screen)
             if state == "UNKNOWN":
                 self.mainmenu_streak = 0
+                self.mainmenu_since = None
                 self._handle_unknown(screen)
                 continue
             self.unknown_streak = 0
             if state != "MAINMENU":
                 self.mainmenu_streak = 0
+                self.mainmenu_since = None
             if state == "PET_RESULT":
                 self._handle_pet_result(screen, hit)
             elif state == "WELCOME_NEW":
                 self._handle_welcome_new(hit)
             elif state == "DELETE_CONFIRM":
-                self._tap(*COORDS["delete_confirm_btn"], after=0.9)
+                # The confirm button has a real-time countdown (~59 "days",
+                # one tick per second) before it accepts the tap. Keep tapping
+                # quietly until the "left membership" notice appears.
+                self.delete_confirm_taps += 1
+                if self.delete_confirm_taps == 1:
+                    log("delete confirm countdown running (~60s)")
+                elif self.delete_confirm_taps % 15 == 0:
+                    log(f"still waiting for delete countdown ({self.delete_confirm_taps} taps)")
+                self._tap(*COORDS["delete_confirm_btn"], after=0.7, quiet=True)
             elif state == "DELETED_NOTICE":
                 self._tap(*COORDS["deleted_ok_btn"], after=1.6)
                 if self.phase == "deleting":
@@ -489,6 +503,8 @@ class RerollBot:
                 self.phase = "waiting_login"
             elif state == "MAINMENU":
                 self.mainmenu_streak += 1
+                if self.mainmenu_since is None:
+                    self.mainmenu_since = time.monotonic()
                 stopped = self._handle_main_menu()
                 if stopped:
                     return True
@@ -582,7 +598,8 @@ class RerollBot:
             # Keep evidence for threshold tuning.
             self._save_debug(screen, f"cycle{self.cycle}_pet_score_{score:.2f}")
         self.awaiting_pet_result = False
-        self._tap(*hit[1], after=0.75)
+        self.hatch_wait_frames = 0
+        self._tap(*hit[1], after=1.1)
 
     def _handle_pet_screen(self, screen, hit):
         x_hit = self.bank.find(screen, "pet_screen_x")
@@ -602,13 +619,20 @@ class RerollBot:
 
     def _handle_hatch_overlay(self, screen, hit):
         if self.awaiting_pet_result:
-            # Still on the egg overlay: the hatch tap was swallowed by the
-            # closing animation. Retry the same pull (pet_pulls is only
-            # counted once the result dialog actually appears).
+            # The screen can still show the overlay for a frame or two right
+            # after the egg tap (animation start latency). Only treat the tap
+            # as swallowed after two consecutive overlay frames, otherwise a
+            # hasty retry queues a second paid hatch.
+            self.hatch_wait_frames += 1
+            if self.hatch_wait_frames < 2:
+                self._sleep(0.4)
+                return
+            self.hatch_wait_frames = 0
             self._tap(*COORDS["hatch_s_egg_btn"], after=1.0)
             return
         if self.phase == "pet" and not self.pet_found and self.pet_pulls < PET_MAX_PULLS:
             self.awaiting_pet_result = True
+            self.hatch_wait_frames = 0
             self._tap(*COORDS["hatch_s_egg_btn"], after=1.0)
             return
         # Done with pets for this cycle -> close the hatch overlay.
@@ -616,16 +640,42 @@ class RerollBot:
         close_point = x_hit[1] if x_hit else (1124, 111)
         self._tap(*close_point, after=0.85)
 
+    def _main_menu_ready(self, min_streak=2, min_seconds=0.0):
+        if self.mainmenu_streak < min_streak:
+            return False
+        if min_seconds <= 0.0:
+            return True
+        since = self.mainmenu_since
+        if since is None:
+            return False
+        return (time.monotonic() - since) >= min_seconds
+
     def _handle_main_menu(self):
-        ready = self.mainmenu_streak >= 2
+        ready = self._main_menu_ready()
         if self.phase == "onboarding":
-            # Ignore transient clean-menu frames before the nickname dialog;
-            # only move on after onboarding really produced the clean menu.
-            if not self.nickname_done or not ready:
+            # Popups on a fresh account can be separated by a 2-3 second gap
+            # of clean main menu (e.g. after the daily bonus). Only leave
+            # onboarding once the menu has been stable for a while.
+            if not self.nickname_done or not self._main_menu_ready(
+                min_streak=2, min_seconds=4.5
+            ):
                 self._sleep(0.3)
                 return False
             self.phase = "pet"
             self._tap(*COORDS["main_pet_btn"], after=1.0)
+        elif self.phase == "pet":
+            # The pet button tap was swallowed (e.g. a popup closed over it):
+            # we are back on the clean menu while still in the pet phase.
+            if not ready:
+                self._sleep(0.3)
+                return False
+            self._tap(*COORDS["main_pet_btn"], after=1.0)
+        elif self.phase == "treasure_to_draw":
+            if not ready:
+                self._sleep(0.3)
+                return False
+            self.phase = "treasure"
+            self._tap(*COORDS["main_treasure_btn"], after=1.0)
         elif self.phase in ("boot", "waiting_login", "login"):
             if not ready:
                 self._sleep(0.3)
@@ -651,12 +701,14 @@ class RerollBot:
                 self._tap(*COORDS["main_treasure_btn"], after=1.0)
             else:
                 log("target pet missing -> deleting account")
+                self.delete_confirm_taps = 0
                 self.phase = "deleting"
                 self._tap(*COORDS["main_gear"], after=1.1)
         elif self.phase == "treasure_cleanup":
             if not ready:
                 self._sleep(0.3)
                 return False
+            self.delete_confirm_taps = 0
             self.phase = "deleting"
             self._tap(*COORDS["main_gear"], after=1.1)
         elif self.phase == "deleting":

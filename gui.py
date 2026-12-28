@@ -323,6 +323,12 @@ class CookieRunBotGUI:
             command=self._start_reroll,
         )
         self.reroll_button.pack(fill="x", pady=(0, 12))
+        self.add_friends_button = ttk.Button(
+            run_panel,
+            text="👥   เพิ่มเพื่อนออโต้",
+            command=self._start_add_friends,
+        )
+        self.add_friends_button.pack(fill="x", pady=(0, 12))
         repeat_row = tk.Frame(run_panel, bg="#20233b")
         repeat_row.pack(fill="x")
         tk.Label(
@@ -672,9 +678,30 @@ class CookieRunBotGUI:
         )
         self._launch_process(command, "reroll")
 
+    def _start_add_friends(self):
+        """Run the auto add-friends worker (recommended players list)."""
+        if self.process is not None and self.process.poll() is None:
+            return
+        try:
+            command = self._base_command("--add-friends")
+        except ValueError as exc:
+            messagebox.showerror("ข้อมูลไม่ถูกต้อง", str(exc), parent=self.root)
+            return
+
+        self._heart_sent_count = None
+        self._append_log(
+            "\nเพิ่มเพื่อนออโต้: บอทจะเปิดแถบเพื่อน → เพื่อนใหม่ → ส่งคำขอเป็นเพื่อน "
+            "จนกว่าจะไม่มีรายชื่อให้เพิ่ม (หรือถึงลิมิตต่อวัน) — กด STOP เพื่อหยุด\n"
+        )
+        self._launch_process(command, "friends")
+
     @staticmethod
     def _is_reroll_mode(mode):
         return mode == "reroll"
+
+    @staticmethod
+    def _is_friends_mode(mode):
+        return mode == "friends"
 
     @staticmethod
     def _hearts_activity(mode):
@@ -735,7 +762,11 @@ class CookieRunBotGUI:
             activity = (
                 self._hearts_activity(mode)
                 if self._is_hearts_mode(mode)
-                else ("รีโรล" if self._is_reroll_mode(mode) else "บอท")
+                else (
+                    "รีโรล"
+                    if self._is_reroll_mode(mode)
+                    else ("เพิ่มเพื่อนออโต้" if self._is_friends_mode(mode) else "บอท")
+                )
             )
             self._append_log(f"เริ่ม{activity}ไม่สำเร็จ: {exc}\n")
             self._set_status("เริ่มไม่สำเร็จ", "error")
@@ -746,6 +777,8 @@ class CookieRunBotGUI:
             self._append_log(f"──────── เริ่ม{activity} ────────\n")
         elif self._is_reroll_mode(mode):
             self._append_log("\n──────── เริ่มโหมดรีโรล ────────\n")
+        elif self._is_friends_mode(mode):
+            self._append_log("\n──────── เริ่มเพิ่มเพื่อนออโต้ ────────\n")
         else:
             self._append_log("\n──────── เริ่มการทำงาน ────────\n")
         self.process_mode = mode
@@ -757,6 +790,8 @@ class CookieRunBotGUI:
             self._set_status(f"กำลัง{self._hearts_activity(mode)}...", "running")
         elif self._is_reroll_mode(mode):
             self._set_status("กำลังรีโรล...", "running")
+        elif self._is_friends_mode(mode):
+            self._set_status("กำลังเพิ่มเพื่อนออโต้...", "running")
         else:
             self._set_status("บอทกำลังทำงาน", "running")
         if worker_log is not None:
@@ -814,7 +849,11 @@ class CookieRunBotGUI:
         activity = (
             self._hearts_activity(self.process_mode)
             if self._is_hearts_mode(self.process_mode)
-            else ("รีโรล" if self._is_reroll_mode(self.process_mode) else "บอท")
+            else (
+                "รีโรล"
+                if self._is_reroll_mode(self.process_mode)
+                else ("เพิ่มเพื่อนออโต้" if self._is_friends_mode(self.process_mode) else "บอท")
+            )
         )
         self._append_log(f"กำลังส่งคำสั่งหยุด{activity}...\n")
         threading.Thread(target=self._terminate_process, args=(process,), daemon=True).start()
@@ -949,6 +988,16 @@ class CookieRunBotGUI:
                             self._set_game_stage("ไม่ผ่านเกณฑ์ → กำลังลบไอดี")
                         elif "TARGET TREASURE FOUND" in payload:
                             self._set_game_stage("ได้สมบัติเป้าหมายแล้ว")
+                    elif self._is_friends_mode(self.process_mode):
+                        friends_match = re.search(r"\[ADD_FRIENDS\]\s+requested=(\d+)", payload)
+                        if friends_match:
+                            self._heart_sent_count = int(friends_match.group(1))
+                        elif "friend request sent" in payload:
+                            self._set_game_stage("กำลังส่งคำขอเป็นเพื่อน...")
+                        elif "recommendation list is empty" in payload:
+                            self._set_game_stage("ไม่มีรายชื่อเพื่อนใหม่ให้เพิ่มแล้ว")
+                        elif "opening the Friends popup" in payload:
+                            self._set_game_stage("กำลังเปิดแถบเพื่อน")
                 elif event == "bot_exit":
                     process, return_code = payload
                     if process is self.process:
@@ -965,6 +1014,9 @@ class CookieRunBotGUI:
                             elif self._is_reroll_mode(finished_mode):
                                 status = "หยุดรีโรลแล้ว"
                                 activity = "รีโรลหยุดทำงานแล้ว"
+                            elif self._is_friends_mode(finished_mode):
+                                status = "หยุดเพิ่มเพื่อนออโต้แล้ว"
+                                activity = "เพิ่มเพื่อนออโต้หยุดทำงานแล้ว"
                             else:
                                 status = "หยุดแล้ว"
                                 activity = "บอทหยุดทำงานแล้ว"
@@ -979,6 +1031,15 @@ class CookieRunBotGUI:
                                 status_style = "success"
                                 activity = "รีโรลเสร็จแล้ว: พบไอดีตามเป้าหมาย"
                                 self._set_game_stage("รีโรลสำเร็จ")
+                            elif self._is_friends_mode(finished_mode):
+                                count = self._heart_sent_count or 0
+                                if count > 0:
+                                    status = f"เพิ่มเพื่อนแล้ว {count} คน"
+                                else:
+                                    status = "เพิ่มเพื่อนแล้ว 0 คน (ไม่มีรายชื่อให้เพิ่ม/ถึงลิมิต)"
+                                status_style = "success"
+                                activity = f"เพิ่มเพื่อนออโต้เสร็จแล้ว ({count} คน)"
+                                self._set_game_stage("เพิ่มเพื่อนออโต้เสร็จแล้ว")
                             elif hearts_mode and self._heart_sent_count is not None:
                                 status = self._hearts_status(finished_mode, self._heart_sent_count)
                                 status_style = "success"
@@ -997,7 +1058,23 @@ class CookieRunBotGUI:
                             duration_note = f" • ใช้เวลา {elapsed_text}" if elapsed_text else ""
                             self._append_log(f"──────── {activity}{duration_note} ────────\n")
                         else:
-                            status = "ส่งหัวใจไม่สำเร็จ" if finished_mode == "hearts" else ("รับหัวใจไม่สำเร็จ" if finished_mode == "mailbox" else ("รีโรลหยุดด้วยข้อผิดพลาด" if self._is_reroll_mode(finished_mode) else "บอทหยุดด้วยข้อผิดพลาด"))
+                            status = (
+                                "ส่งหัวใจไม่สำเร็จ"
+                                if finished_mode == "hearts"
+                                else (
+                                    "รับหัวใจไม่สำเร็จ"
+                                    if finished_mode == "mailbox"
+                                    else (
+                                        "รีโรลหยุดด้วยข้อผิดพลาด"
+                                        if self._is_reroll_mode(finished_mode)
+                                        else (
+                                            "เพิ่มเพื่อนออโต้หยุดด้วยข้อผิดพลาด"
+                                            if self._is_friends_mode(finished_mode)
+                                            else "บอทหยุดด้วยข้อผิดพลาด"
+                                        )
+                                    )
+                                )
+                            )
                             self._set_status(status, "error")
                             if finished_mode == "bot":
                                 self._set_game_stage("หยุดด้วยข้อผิดพลาด — ดู Live Activity")
@@ -1028,6 +1105,9 @@ class CookieRunBotGUI:
                     mailbox_button = getattr(self, "mailbox_hearts_button", None)
                     if mailbox_button is not None:
                         mailbox_button.configure(state="normal")
+                    add_friends_button = getattr(self, "add_friends_button", None)
+                    if add_friends_button is not None:
+                        add_friends_button.configure(state="normal")
                     self._append_log(output)
                     if return_code == 0:
                         self._set_status("เชื่อมต่อสำเร็จ", "success")
@@ -1051,6 +1131,9 @@ class CookieRunBotGUI:
         reroll_button = getattr(self, "reroll_button", None)
         if reroll_button is not None:
             reroll_button.configure(state="disabled" if running else "normal")
+        add_friends_button = getattr(self, "add_friends_button", None)
+        if add_friends_button is not None:
+            add_friends_button.configure(state="disabled" if running else "normal")
         self.stop_button.configure(state="normal" if running else "disabled")
         self.test_button.configure(state="disabled" if running else "normal")
         state = "disabled" if running else "normal"
@@ -1066,6 +1149,9 @@ class CookieRunBotGUI:
         reroll_button = getattr(self, "reroll_button", None)
         if reroll_button is not None:
             reroll_button.configure(state=state)
+        add_friends_button = getattr(self, "add_friends_button", None)
+        if add_friends_button is not None:
+            add_friends_button.configure(state=state)
         self.test_button.configure(state=state)
         self.stop_button.configure(state="disabled")
         self.ip_entry.configure(state=state)
@@ -1422,7 +1508,11 @@ class CookieRunBotGUI:
         running_activity = (
             f"การ{self._hearts_activity(self.process_mode)}"
             if self._is_hearts_mode(self.process_mode)
-            else ("การรีโรล" if self._is_reroll_mode(self.process_mode) else "บอท")
+            else (
+                "การรีโรล"
+                if self._is_reroll_mode(self.process_mode)
+                else ("การเพิ่มเพื่อนออโต้" if self._is_friends_mode(self.process_mode) else "บอท")
+            )
         )
         if running and not messagebox.askyesno(
             "ปิดโปรแกรม",
