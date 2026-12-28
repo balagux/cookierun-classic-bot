@@ -62,7 +62,7 @@
       <div class="chips" aria-label="สรุปสั้น">
         <span class="chip">🥔 Potato Salad + Tater Trader</span>
         <span class="chip">🏅 Victor's Feather Laurel Wreath</span>
-        <span class="chip">🧪 179 tests ผ่าน</span>
+        <span class="chip">🧪 194 tests ผ่าน</span>
         <span class="chip">✈️ ไม่มี Telegram แล้ว</span>
         <span class="chip">🇹🇭 เกมเพิ่มภาษาไทย พ.ย. 2026</span>
       </div>
@@ -117,7 +117,7 @@
           <div class="tldr-icon" aria-hidden="true">🤖</div>
           <div class="tldr-label">สถานะโค้ด D:\Bot</div>
           <div class="tldr-value">ใช้ได้เกือบทั้งหมด</div>
-          <div class="tldr-note">24 stage ทำงาน, 179 tests ผ่าน — ติดแค่หน้า onboarding/หน้าแบนของไอดีใหม่ที่ยังไม่มีในโค้ด ต้องพาเข้า Main Menu เองก่อน</div>
+          <div class="tldr-note">24 stage ทำงาน, 194 tests ผ่าน — ติดแค่หน้า onboarding/หน้าแบนของไอดีใหม่ที่ยังไม่มีในโค้ด ต้องพาเข้า Main Menu เองก่อน</div>
         </article>
       </div>
 
@@ -802,7 +802,7 @@
         <span class="kicker">06 · สถานะโค้ดบอท</span>
         <h2>D:\Bot — โค้ดส่วนไหนยังใช้งานได้บ้าง</h2>
         <p class="section-sub">
-          ตรวจจากซอร์สโค้ดจริงหลังถอด Telegram (28 ธ.ค. 2026): compile ผ่าน, import ผ่าน, ชุดทดสอบ <strong>179 tests ผ่านทั้งหมด</strong>
+          ตรวจจากซอร์สโค้ดจริงหลังถอด Telegram (28 ธ.ค. 2026): compile ผ่าน, import ผ่าน, ชุดทดสอบ <strong>194 tests ผ่านทั้งหมด</strong>
         </p>
       </div>
 
@@ -811,7 +811,7 @@
       </figure>
 
       <div class="stat-row">
-        <div class="stat-tile"><span class="dot"></span><div><strong>179 / 179</strong><span>tests ผ่าน</span></div></div>
+        <div class="stat-tile"><span class="dot"></span><div><strong>194 / 194</strong><span>tests ผ่าน</span></div></div>
         <div class="stat-tile"><span class="dot"></span><div><strong>24</strong><span>stage ที่ตรวจจับได้</span></div></div>
         <div class="stat-tile"><span class="dot"></span><div><strong>11</strong><span>ตัวเลือก Desired Random Boost</span></div></div>
         <div class="stat-tile"><span class="dot warn"></span><div><strong>0</strong><span>stage สำหรับ login/onboarding/แบน</span></div></div>
@@ -882,7 +882,13 @@
               <td class="t-strong">CLI</td>
               <td><code>main.py</code></td>
               <td><span class="badge ok">✅ ใช้ได้</span></td>
-              <td><code>--console</code>, <code>--run-bot</code>, <code>--send-hearts</code>, <code>--mailbox-hearts</code>, <code>--check-ready</code>, <code>--check-connection</code>, <code>--check-ocr-runtime</code>, <code>--device-ip</code>/<code>--device-port</code></td>
+              <td><code>--console</code>, <code>--run-bot</code>, <code>--send-hearts</code>, <code>--mailbox-hearts</code>, <code>--check-ready</code>, <code>--check-connection</code>, <code>--check-ocr-runtime</code>, <code>--device-ip</code>/<code>--device-port</code>, <code>--no-humanize</code></td>
+            </tr>
+            <tr>
+              <td class="t-strong">โหมดเหมือนคนเล่น (Human-like mode)</td>
+              <td><code>humanize.py</code><br><code>adb.py</code><br><code>bot.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้ (เปิดเป็นค่าเริ่มต้น)</span></td>
+              <td>สุ่มเวลาตอบสนองก่อนแตะ, สุ่มตำแหน่งแตะแบบ Gaussian, กดค้าง 45–180 ms แทนการแตะทันที; สุ่ม poll/refresh/ระหว่างรอบ + หยุดชะงักเป็นครั้งคราว; <strong>พักสั้น 20–75 วิ ทุก 4–10 รอบ</strong> และ <strong>พักยาว 3–8 นาที ทุก 3–5 ครั้ง</strong>; ชะลอก่อนตอบ Anti-Bot; เปิด/ปิดผ่านสวิตช์ใน GUI หรือ <code>--no-humanize</code> — เป็นการลดร่องรอยด้านจังหวะเท่านั้น <strong>ไม่การันตีไม่โดนแบน</strong> และไม่ปลอมอุปกรณ์/IP/ตัวจำลอง</td>
             </tr>
             <tr>
               <td class="t-strong">Telegram Notifier</td>
@@ -894,7 +900,7 @@
               <td class="t-strong">ชุดทดสอบ</td>
               <td><code>tests/</code></td>
               <td><span class="badge ok">✅ ผ่าน</span></td>
-              <td>รัน <code>python -m unittest discover -s tests</code> → <strong>Ran 179 tests · OK</strong>; <code>py_compile</code> ผ่าน; import <code>main, bot, gui, modern_gui, config</code> ผ่าน</td>
+              <td>รัน <code>python -m unittest discover -s tests</code> → <strong>Ran 194 tests · OK</strong>; <code>py_compile</code> ผ่าน; import <code>main, bot, gui, modern_gui, config, humanize</code> ผ่าน</td>
             </tr>
           </tbody>
         </table>
@@ -1094,7 +1100,7 @@
         <details>
           <summary>Telegram หายไปไหน?</summary>
           <div class="faq-body">
-            <p>ถอดออกตามคำสั่ง: ลบ <code>notifier.py</code>, ลบแท็บ/ปุ่ม/ตัวแปร Telegram ใน GUI, ลบการส่งสรุปใน <code>bot.py</code>, ลบ <code>TELEGRAM_*</code> ใน <code>config.py</code> และลบ <code>telegram_settings.json</code> ออกจาก <code>.gitignore</code> — ฟังก์ชันอื่นของบอทไม่กระทบ (179 tests ผ่าน)</p>
+            <p>ถอดออกตามคำสั่ง: ลบ <code>notifier.py</code>, ลบแท็บ/ปุ่ม/ตัวแปร Telegram ใน GUI, ลบการส่งสรุปใน <code>bot.py</code>, ลบ <code>TELEGRAM_*</code> ใน <code>config.py</code> และลบ <code>telegram_settings.json</code> ออกจาก <code>.gitignore</code> — ฟังก์ชันอื่นของบอทไม่กระทบ (194 tests ผ่าน)</p>
           </div>
         </details>
       </div>
