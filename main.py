@@ -4,6 +4,17 @@ import os
 import sys
 from datetime import datetime
 
+# Keep BLAS/OpenMP single-threaded: the bot only runs small template matching
+# and OCR, while OpenBLAS otherwise reserves ~200+ MB of commit charge across
+# every CPU core.  Must be set before NumPy/OpenCV are imported.
+for _thread_var in (
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+):
+    os.environ.setdefault(_thread_var, "1")
+
 
 _worker_log_stream = None
 _worker_log_path = os.environ.get("COOKIEBOT_LOG_FILE")
@@ -21,8 +32,26 @@ if _worker_log_path:
     except OSError:
         _worker_log_stream = None
 
-from bot import BOOST_CHOICES, main as run_bot, receive_and_send_mailbox_hearts, send_friend_hearts
-from config import DEVICE_IP, DEVICE_PORT
+from config import BOOST_CHOICES, DEVICE_IP, DEVICE_PORT
+
+
+def run_bot(*args, **kwargs):
+    """Import the OpenCV/OCR bot stack only when a play mode is started."""
+    from bot import main as _run_bot
+
+    return _run_bot(*args, **kwargs)
+
+
+def send_friend_hearts(*args, **kwargs):
+    from bot import send_friend_hearts as _send_friend_hearts
+
+    return _send_friend_hearts(*args, **kwargs)
+
+
+def receive_and_send_mailbox_hearts(*args, **kwargs):
+    from bot import receive_and_send_mailbox_hearts as _receive_mailbox_hearts
+
+    return _receive_mailbox_hearts(*args, **kwargs)
 
 
 for _stream in (sys.stdout, sys.stderr):

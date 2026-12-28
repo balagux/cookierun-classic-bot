@@ -153,6 +153,22 @@ BOOST_TEMPLATES = (
     BOOST_2PIT_LIFTS_TEMPLATE,
 )
 
+# Ordered choices shown in the GUI / console prompt.  Kept in this lightweight
+# module so the GUI process does not need to import the OpenCV/Numpy bot stack.
+BOOST_CHOICES = [
+    ("Double Coins",            BOOST_DOUBLE_COINS_TEMPLATE),
+    ("+15% Score Bonus",        BOOST_15P_SCORE_BONUS_TEMPLATE),
+    ("-15% HP Drain",           BOOST_M15P_HP_DRAIN_TEMPLATE),
+    ("Revive Once with 80 HP",  BOOST_REVIVE_ONCE_WITH_80HP_TEMPLATE),
+    ("70% Crush Chance",        BOOST_70P_CRUSH_CHANCE_TEMPLATE),
+    ("+17% Base Speed",         BOOST_17P_BASE_SPEED_TEMPLATE),
+    ("Gold Coin Magic",         BOOST_GOLD_COIN_MAGIC_TEMPLATE),
+    ("-30% Collision Damage",   BOOST_M30P_COLLISION_DAMAGE_TEMPLATE),
+    ("+20% HP from Potions",    BOOST_20P_HP_FROM_POTIONS_TEMPLATE),
+    ("Magnetic Aura",           BOOST_MAGNETIC_AURA_TEMPLATE),
+    ("2 Pit Lifts",             BOOST_2PIT_LIFTS_TEMPLATE),
+]
+
 # -------------------
 # STAGE MAP
 # -------------------

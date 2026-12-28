@@ -11,8 +11,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, scrolledtext, ttk
 
-from bot import BOOST_CHOICES
-from config import DEVICE_IP, DEVICE_PORT
+from config import BOOST_CHOICES, DEVICE_IP, DEVICE_PORT
 from runtime_paths import APP_DIR, FROZEN, RESOURCE_DIR
 
 
@@ -1444,9 +1443,20 @@ class CookieRunBotGUI:
             state="readonly" if self.use_boost_var.get() and not self._controls_locked else "disabled"
         )
 
+    _LOG_MAX_LINES = 1600
+
     def _append_log(self, text):
         self.log.configure(state="normal")
         self.log.insert("end", text)
+        # Keep memory flat during long sessions: drop old lines once the log
+        # grows past the cap (the widget otherwise keeps every line forever).
+        try:
+            ending = str(self.log.index("end-1c"))
+            line_count = int(ending.split(".")[0])
+            if line_count > self._LOG_MAX_LINES + 200:
+                self.log.delete("1.0", f"{line_count - self._LOG_MAX_LINES + 1}.0")
+        except Exception:
+            pass
         self.log.see("end")
         self.log.configure(state="disabled")
 

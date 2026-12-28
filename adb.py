@@ -11,6 +11,10 @@ import numpy as np
 import humanize
 from runtime_paths import APP_DIR
 
+# Template matching on small 1280x720 screens is just as fast single-threaded
+# (measured), and this avoids spawning OpenCV's multi-core worker pool.
+cv2.setNumThreads(1)
+
 
 ADB_SUBPROCESS_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 ADB_COMMAND_TIMEOUT = 10.0

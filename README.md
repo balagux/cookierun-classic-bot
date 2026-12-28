@@ -200,6 +200,25 @@ python main.py --add-friends --device-ip 127.0.0.1 --device-port 5555
 - โควตาคำขอเป็นเพื่อนของเกมมีจำกัดต่อวัน (ทดสอบจริงส่งได้ราว 33 คำขอ แล้วรายชื่อเพื่อนใหม่จะว่างจนถึงรอบวันถัดไป)
 - **คำเตือน:** การเพิ่มเพื่อนอัตโนมัติเป็นการใช้โปรแกรมช่วยเล่น ซึ่งขัดข้อกำหนดของเกมและอาจทำให้บัญชีถูกจำกัด — ใช้ด้วยความเสี่ยงของคุณเอง
 
+## การใช้แรม (RAM)
+
+ค่าที่วัดจริงบนเครื่องทดสอบ (Working Set ของแต่ละโปรเซส ไม่รวมอีมูเลเตอร์):
+
+| ส่วน | แรมที่ใช้ |
+|---|---|
+| GUI (`python main.py`) | ~66 MB (peak ~71 MB) |
+| Worker `--add-friends` / `--reroll` | ~44–50 MB |
+| Worker `--run-bot` (รวม OCR ตอนอ่านผลรอบ) | ~60 MB ช่วงแรก → ~130–145 MB หลัง OCR เริ่มทำงาน |
+| adb server | ~14 MB |
+| LDPlayer (`dnplayer` + `Ld9BoxHeadless`) | ~420 MB ขึ้นไป (ตัวใหญ่สุด — ลดได้ใน Settings ของ LDPlayer) |
+
+สิ่งที่ปรับเพื่อลดแรม:
+- ตั้ง `OPENBLAS_NUM_THREADS=1` / `OMP_NUM_THREADS=1` / `MKL_NUM_THREADS=1` อัตโนมัติตอนเริ่มโปรแกรม (ลด commit จาก ~250 MB เหลือ ~25 MB และลดจำนวนเธรด)
+- จำกัด OpenCV เป็น 1 เธรด (`cv2.setNumThreads(1)`) — ความเร็ว template matching เท่าเดิม
+- GUI ไม่โหลด OpenCV/NumPy แล้ว (ย้าย `BOOST_CHOICES` ไป `config.py` + import แบบ lazy ใน `main.py`) → ประหยัด ~15 MB
+- GUI ตัดบรรทัด log เก่าเมื่อเกิน ~1,600 บรรทัด — แรมไม่โตระหว่างรันยาว ๆ
+- OCR (RapidOCR/onnxruntime) โหลดเฉพาะตอนรันโหมดเล่นเกมจริงและถึงคิวอ่านผลรอบครั้งแรก
+
 ## ดาวน์โหลดสำหรับ Windows
 
 ดาวน์โหลด `CookieRunClassicBot-Setup.exe` จากหน้า

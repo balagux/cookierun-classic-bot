@@ -5,7 +5,7 @@ from pathlib import Path
 import customtkinter as ctk
 from PIL import Image, ImageDraw, ImageEnhance, ImageOps, ImageTk
 
-from bot import BOOST_CHOICES
+from config import BOOST_CHOICES
 from gui import CookieRunBotGUI
 
 

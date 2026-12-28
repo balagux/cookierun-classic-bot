@@ -37,17 +37,7 @@ from actions import (
     using_fast_start,
 )
 from config import (
-    BOOST_17P_BASE_SPEED_TEMPLATE,
-    BOOST_15P_SCORE_BONUS_TEMPLATE,
-    BOOST_20P_HP_FROM_POTIONS_TEMPLATE,
-    BOOST_2PIT_LIFTS_TEMPLATE,
-    BOOST_70P_CRUSH_CHANCE_TEMPLATE,
-    BOOST_DOUBLE_COINS_TEMPLATE,
-    BOOST_GOLD_COIN_MAGIC_TEMPLATE,
-    BOOST_M15P_HP_DRAIN_TEMPLATE,
-    BOOST_M30P_COLLISION_DAMAGE_TEMPLATE,
-    BOOST_MAGNETIC_AURA_TEMPLATE,
-    BOOST_REVIVE_ONCE_WITH_80HP_TEMPLATE,
+    BOOST_CHOICES,
     DETECTION_ALWAYS_STAGES,
     DETECTION_GROUPS,
     DETECTION_RECOVERY_SCAN_INTERVAL,
@@ -78,19 +68,8 @@ from result_ocr import read_result_rewards
 # -------------------
 # BOT OPTIONS
 # -------------------
-BOOST_CHOICES = [
-    ("Double Coins",            BOOST_DOUBLE_COINS_TEMPLATE),
-    ("+15% Score Bonus",        BOOST_15P_SCORE_BONUS_TEMPLATE),
-    ("-15% HP Drain",           BOOST_M15P_HP_DRAIN_TEMPLATE),
-    ("Revive Once with 80 HP",  BOOST_REVIVE_ONCE_WITH_80HP_TEMPLATE),
-    ("70% Crush Chance",        BOOST_70P_CRUSH_CHANCE_TEMPLATE),
-    ("+17% Base Speed",         BOOST_17P_BASE_SPEED_TEMPLATE),
-    ("Gold Coin Magic",         BOOST_GOLD_COIN_MAGIC_TEMPLATE),
-    ("-30% Collision Damage",   BOOST_M30P_COLLISION_DAMAGE_TEMPLATE),
-    ("+20% HP from Potions",    BOOST_20P_HP_FROM_POTIONS_TEMPLATE),
-    ("Magnetic Aura",           BOOST_MAGNETIC_AURA_TEMPLATE),
-    ("2 Pit Lifts",             BOOST_2PIT_LIFTS_TEMPLATE),
-]
+# BOOST_CHOICES is defined in config.py (imported above) so the GUI does not
+# need to load OpenCV/Numpy; the name stays available as bot.BOOST_CHOICES.
 
 
 class BoxSessionStats:
