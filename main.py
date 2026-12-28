@@ -59,6 +59,7 @@ def build_parser():
     parser.add_argument("--wait-relay-death", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--boost-index", type=int, choices=range(0, len(BOOST_CHOICES) + 1), default=0)
     parser.add_argument("--keep-relic-parts", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--no-humanize", action="store_true", help="disable human-like timing and breaks")
     parser.add_argument("--max-runs", type=int, default=0, help=argparse.SUPPRESS)
     return parser
 
@@ -75,6 +76,7 @@ def _options_from_args(args):
         "desired_boost_template": boost[1] if boost else None,
         "desired_boost_name": boost[0] if boost else None,
         "claim_relic_rewards": not args.keep_relic_parts,
+        "humanize": not args.no_humanize,
         "max_runs": max(0, args.max_runs),
     }
 
@@ -104,6 +106,17 @@ def _check_ready(ip, port):
     if detect_stage(screen, ("MAINMENU",)) != "MAINMENU":
         raise RuntimeError("Main Menu not detected. Return to the game main screen before START BOT.")
     print("✅ Main Menu ready — bot can start.")
+
+
+def _with_humanize(enabled, func):
+    """Run ``func`` with the human-like layer toggled, restoring it after."""
+    import humanize
+
+    previous = humanize.set_enabled(enabled)
+    try:
+        return func()
+    finally:
+        humanize.set_enabled(previous)
 
 
 def main(argv=None):
@@ -138,9 +151,12 @@ def main(argv=None):
 
     if args.send_hearts:
         try:
-            send_friend_hearts(
-                device_ip=args.device_ip,
-                device_port=args.device_port,
+            _with_humanize(
+                not args.no_humanize,
+                lambda: send_friend_hearts(
+                    device_ip=args.device_ip,
+                    device_port=args.device_port,
+                ),
             )
             return 0
         except Exception as exc:
@@ -149,9 +165,12 @@ def main(argv=None):
 
     if args.mailbox_hearts:
         try:
-            receive_and_send_mailbox_hearts(
-                device_ip=args.device_ip,
-                device_port=args.device_port,
+            _with_humanize(
+                not args.no_humanize,
+                lambda: receive_and_send_mailbox_hearts(
+                    device_ip=args.device_ip,
+                    device_port=args.device_port,
+                ),
             )
             return 0
         except Exception as exc:

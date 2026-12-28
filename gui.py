@@ -50,6 +50,7 @@ class CookieRunBotGUI:
         self.relay_quick_exit_var = tk.BooleanVar(value=False)
         self.use_boost_var = tk.BooleanVar(value=False)
         self.claim_relic_rewards_var = tk.BooleanVar(value=True)
+        self.humanize_var = tk.BooleanVar(value=True)
         self.max_runs_var = tk.StringVar(value="0")
         self.status_var = tk.StringVar(value="พร้อมใช้งาน")
         self.game_stage_var = tk.StringVar(value="สถานะเกม: ยังไม่เริ่ม")
@@ -455,6 +456,12 @@ class CookieRunBotGUI:
             variable=self.claim_relic_rewards_var,
         )
         self.relic_reward_switch.grid(row=2, column=0, columnspan=4, sticky="w", pady=(7, 0))
+        self.humanize_switch = ttk.Checkbutton(
+            option_fields,
+            text="🧍 โหมดเหมือนคนเล่น (สุ่มจังหวะ + พักเป็นช่วง — ไม่การันตีไม่โดนแบน)",
+            variable=self.humanize_var,
+        )
+        self.humanize_switch.grid(row=3, column=0, columnspan=4, sticky="w", pady=(7, 0))
 
         statistics = make_card(2)
         statistics_header = add_header(
@@ -672,6 +679,9 @@ class CookieRunBotGUI:
             command.extend(["--boost-index", str(self.boost_combo.current() + 1)])
         if not self.claim_relic_rewards_var.get():
             command.append("--keep-relic-parts")
+        humanize_var = getattr(self, "humanize_var", None)
+        if humanize_var is not None and not humanize_var.get():
+            command.append("--no-humanize")
 
     def _launch_process(self, command, mode):
         self._save_settings()
@@ -989,13 +999,17 @@ class CookieRunBotGUI:
     def _set_play_option_controls(self, locked):
         self._controls_locked = locked
         state = "disabled" if locked else "normal"
-        for control in (
+        controls = [
             self.fast_start_switch,
             self.cookie_relay_switch,
             self.relay_quick_exit_switch,
             self.random_boost_switch,
             self.relic_reward_switch,
-        ):
+        ]
+        humanize_switch = getattr(self, "humanize_switch", None)
+        if humanize_switch is not None:
+            controls.append(humanize_switch)
+        for control in controls:
             control.configure(state=state)
         self._toggle_boost()
 
@@ -1294,6 +1308,9 @@ class CookieRunBotGUI:
             self.claim_relic_rewards_var.set(
                 bool(settings.get("claim_relic_rewards", True))
             )
+            humanize_var = getattr(self, "humanize_var", None)
+            if humanize_var is not None:
+                humanize_var.set(bool(settings.get("humanize", True)))
             self.max_runs_var.set(str(settings.get("max_runs", 0)))
             boost_index = int(settings.get("boost_index", 0))
             self.boost_combo.current(max(0, min(boost_index, len(BOOST_CHOICES) - 1)))
@@ -1312,6 +1329,9 @@ class CookieRunBotGUI:
             "boost_index": max(0, self.boost_combo.current()),
             "max_runs": self.max_runs_var.get().strip() or "0",
         }
+        humanize_var = getattr(self, "humanize_var", None)
+        if humanize_var is not None:
+            settings["humanize"] = bool(humanize_var.get())
         try:
             SETTINGS_FILE.write_text(
                 json.dumps(settings, ensure_ascii=False, indent=2),

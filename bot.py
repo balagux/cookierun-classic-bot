@@ -2,6 +2,7 @@ import random
 import time
 
 import actions as actions_module
+import humanize
 from adb import device_back, device_capture_screen, device_connect, device_reset_app, device_tap
 from actions import (
     accept_congratulations,
@@ -295,6 +296,15 @@ def should_claim_relic_rewards(options):
     return bool(options.get("claim_relic_rewards", True))
 
 
+def should_humanize(options):
+    """Return True when human-like timing and breaks are requested.
+
+    Missing key defaults to False so legacy callers/tests keep deterministic
+    timing; the GUI, CLI (--run-bot) and console prompt set it explicitly.
+    """
+    return bool(options.get("humanize", False))
+
+
 def _handle_anti_bot_or_raise(screen):
     """Bound Anti-Bot recovery and preserve evidence when it cannot be solved."""
     if handle_anti_bot(screen):
@@ -380,6 +390,7 @@ def prompt_user_options():
     use_cookie_relay = input("🍪 Use Cookie Relay (buy + use)? [y/n]: ").strip().lower() == "y"
     use_desired_random_boost = input("🎲 Use Desired Random Boost (buy + use)? [y/n]: ").strip().lower() == "y"
     claim_relic_rewards = input("🏺 Claim completed Relic rewards? [Y/n]: ").strip().lower() != "n"
+    humanize_mode = input("🧍 Human-like mode (random timing + breaks)? [Y/n]: ").strip().lower() != "n"
     if use_desired_random_boost:
         print("  Select desired boost (must match the boost option configured in-game):")
         for i, (name, _) in enumerate(BOOST_CHOICES, 1):
@@ -401,6 +412,7 @@ def prompt_user_options():
         "desired_boost_template": desired_boost_template,
         "desired_boost_name": desired_boost_name if use_desired_random_boost else None,
         "claim_relic_rewards": claim_relic_rewards,
+        "humanize": humanize_mode,
     }
 
 
@@ -600,6 +612,7 @@ def main(options=None, device_ip=None, device_port=None):
             DEVICE_PORT if device_port is None else device_port,
         )
 
+    previous_humanize = None
     try:
         print("🚀 CookieRun Classic Bot Started")
         print("⚠️ Screen must be 1280x720 resolution for the bot to work properly.")
@@ -623,6 +636,14 @@ def main(options=None, device_ip=None, device_port=None):
 
         if options is None:
             options = prompt_user_options()
+        humanize_mode = should_humanize(options)
+        previous_humanize = humanize.set_enabled(humanize_mode)
+        human_pacer = humanize.HumanPacer()
+        if humanize_mode:
+            print(
+                "🧍 Human-like mode enabled: soft timing, random pauses and periodic breaks "
+                "(best-effort only — does not guarantee avoiding bans)."
+            )
         claim_relic_rewards = should_claim_relic_rewards(options)
         print(
             "🏺 Completed Relic rewards: "
@@ -765,12 +786,15 @@ def main(options=None, device_ip=None, device_port=None):
                     main_menu_start_failures = 0
 
             if stage == last_stage:
-                time.sleep(0.1)
+                time.sleep(humanize.poll_interval(0.1))
                 continue
 
             last_stage = stage
             if stage is not None:
                 print(f"[STAGE] name={stage}")
+                if humanize.is_enabled():
+                    # Pause briefly between noticing the screen and acting.
+                    time.sleep(humanize.reaction_delay())
 
             if stage == "MAINMENU":
                 print("🎮 Detected Stage: MAINMENU")
@@ -848,6 +872,7 @@ def main(options=None, device_ip=None, device_port=None):
                     relay_quick_exit_pending = False
                     run_in_progress = False
                     completed_run_count += 1
+                    human_pacer.record_run()
                     session_coins += int(relay_quick_exit_rewards.get("coins", 0))
                     session_exp += int(relay_quick_exit_rewards.get("exp", 0))
                     relay_quick_exit_rewards = {"coins": 0, "exp": 0}
@@ -888,7 +913,7 @@ def main(options=None, device_ip=None, device_port=None):
                 box_stats.close_run()
                 relay_used_this_run = False
                 # Wait screen refresh
-                refresh_wait = 0.5 if quick_exit_return else 1.0
+                refresh_wait = (0.5 if quick_exit_return else 1.0) * humanize.time_scale()
                 print(f"⏳ Waiting {refresh_wait:.0f} seconds for screen refresh...")
                 time.sleep(refresh_wait)
                 max_runs = int(options.get("max_runs", 0) or 0)
@@ -934,7 +959,15 @@ def main(options=None, device_ip=None, device_port=None):
                     elif retry_interrupted_run:
                         print("🔄 Retrying the interrupted run immediately...")
                     else:
-                        delay = random.uniform(*NEXT_GAME_DELAY)
+                        if humanize.is_enabled() and human_pacer.break_due():
+                            break_seconds, break_kind = human_pacer.take_break()
+                            label = "long break" if break_kind == "long" else "short break"
+                            print(
+                                f"🧍 [HUMAN] Taking a {label}: resting for "
+                                f"{break_seconds:.0f} seconds before the next run..."
+                            )
+                            time.sleep(break_seconds)
+                        delay = humanize.between_run_delay(NEXT_GAME_DELAY)
                         print(f"⏳ Waiting for {delay:.2f} seconds before starting the next game...")
                         time.sleep(delay)
                 retry_interrupted_run = False
@@ -965,7 +998,7 @@ def main(options=None, device_ip=None, device_port=None):
                     run_durations,
                 )
                 detection_group = "IN_GAME"
-                time.sleep(0.2)
+                time.sleep(0.2 * humanize.time_scale())
                 last_stage = None
             elif stage == "GAME_START":
                 print("🏁 Detected Stage: GAME_START")
@@ -1074,6 +1107,7 @@ def main(options=None, device_ip=None, device_port=None):
                     save_debug_screen(device_screen)
                 print("✅ Detected Stage: GAME_COMPLETE")
                 completed_run_count += 1
+                human_pacer.record_run()
                 session_coins += int(result_coins or 0)
                 session_exp += int(result_exp or 0)
                 _print_session_stats(
@@ -1299,9 +1333,12 @@ def main(options=None, device_ip=None, device_port=None):
                 print("💤 Detected Stage: INACTIVE")
                 handle_inactive()
                 last_stage = None
-            time.sleep(0.25)
+            time.sleep(humanize.poll_interval(0.25))
     except KeyboardInterrupt:
         print("🛑 Bot stopped by user.")
     except Exception as e:
         print(f"❌ An error occurred: {e}")
         raise
+    finally:
+        if previous_humanize is not None:
+            humanize.set_enabled(previous_humanize)

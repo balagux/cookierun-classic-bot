@@ -8,6 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import humanize
 from runtime_paths import APP_DIR
 
 
@@ -134,10 +135,24 @@ def device_tap(ip: str, port: int, x: int, y: int):
 
 def safe_device_tap(ip: str, port: int, x: int, y: int):
     target = _resolve_device_target(ip, port)
-    jitter_x = x + random.randint(-15, 15)
-    jitter_y = y + random.randint(-15, 15)
+    if humanize.is_enabled():
+        # Human-like mode: short reaction pause, Gaussian jitter around the
+        # target and a variable press duration instead of an instant tap.
+        humanize.pre_tap_delay()
+        jitter_x, jitter_y = humanize.tap_jitter(x, y)
+        hold_ms = humanize.tap_hold_ms()
+        command = [
+            ADB_EXECUTABLE, "-s", target, "shell", "input", "swipe",
+            str(jitter_x), str(jitter_y), str(jitter_x), str(jitter_y), str(hold_ms),
+        ]
+    else:
+        jitter_x = x + random.randint(-15, 15)
+        jitter_y = y + random.randint(-15, 15)
+        command = [
+            ADB_EXECUTABLE, "-s", target, "shell", "input", "tap", str(jitter_x), str(jitter_y),
+        ]
     result = adb_run(
-        [ADB_EXECUTABLE, "-s", target, "shell", "input", "tap", str(jitter_x), str(jitter_y)],
+        command,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
@@ -192,8 +207,12 @@ def device_scroll(ip: str, port: int, x: int, y: int, direction: str = "up", dis
 
 
 def safe_device_scroll(ip: str, port: int, x: int, y: int, direction: str = "up", distance: int = 500, duration: int = 300):
-    jx = x + random.randint(-15, 15)
-    jy = y + random.randint(-15, 15)
+    if humanize.is_enabled():
+        jx, jy = humanize.tap_jitter(x, y)
+        distance, duration = humanize.scaled_scroll(distance, duration)
+    else:
+        jx = x + random.randint(-15, 15)
+        jy = y + random.randint(-15, 15)
     device_scroll(
         ip,
         port,

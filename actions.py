@@ -97,6 +97,7 @@ from detection import (
     detect_anti_bot_instruction,
     detect_stage,
 )
+import humanize
 from debug import save_debug_screen
 from config import (
     ANTI_BOT_CARD_POS_1, ANTI_BOT_CARD_POS_2, ANTI_BOT_CARD_POS_3,
@@ -587,8 +588,11 @@ def handle_anti_bot(screen):
             f"  ?? Attempt {attempt}/3 ({instruction}): "
             f"tapping Card {idx + 1} at ({tx}, {ty})"
         )
+        if humanize.is_enabled():
+            # Pause briefly as if reading the cards before answering.
+            time.sleep(humanize.anti_bot_think_delay())
         device_tap(DEVICE_IP, DEVICE_PORT, tx, ty)
-        time.sleep(0.35)
+        time.sleep(humanize.anti_bot_ack_delay(0.35))
         current_screen = device_capture_screen(DEVICE_IP, DEVICE_PORT)
         if detect_stage(current_screen, ("ANTI_BOT",)) != "ANTI_BOT":
             print("? Anti-Bot captcha solved!")

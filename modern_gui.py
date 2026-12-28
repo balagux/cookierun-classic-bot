@@ -1075,11 +1075,16 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
         self.relay_quick_exit_switch = relay_quick_exit_switch
         self.random_boost_switch = random_boost_switch
         self.relic_reward_switch = relic_reward_switch
+        humanize_control, humanize_switch = self._option_control(
+            option_row, "clock", "🧍 โหมดเหมือนคนเล่น (สุ่มจังหวะ + พักเป็นช่วง)", self.humanize_var, switch_args,
+        )
+        self.humanize_switch = humanize_switch
         fast_start_control.grid(row=0, column=0, sticky="ew", padx=4, pady=(3, 0))
         cookie_relay_control.grid(row=1, column=0, sticky="ew", padx=4, pady=(1, 0))
         random_boost_control.grid(row=2, column=0, sticky="ew", padx=4, pady=(1, 0))
         relay_quick_exit_control.grid(row=3, column=0, sticky="ew", padx=4, pady=(1, 0))
         relic_reward_control.grid(row=4, column=0, sticky="ew", padx=4, pady=(1, 2))
+        humanize_control.grid(row=5, column=0, sticky="ew", padx=4, pady=(1, 2))
         self.boost_combo = BoostOptionMenu(
             option_row,
             height=36,
@@ -1096,7 +1101,7 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
             dropdown_font=self._font(10),
         )
         self.boost_combo.grid(
-            row=5,
+            row=6,
             column=0,
             sticky="ew",
             pady=(9, 0),
