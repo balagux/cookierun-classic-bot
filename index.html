@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CookieRun Classic — คู่มือเริ่มไอดีใหม่ &amp; สถานะบอท D:\Bot (ธ.ค. 2026)</title>
+  <meta name="description" content="คู่มือละเอียดสำหรับเริ่มไอดีใหม่ CookieRun Classic: สมบัติที่ต้องรีรอล, คุกกี้/เพ็ท/สมบัติสำหรับฟาร์มเงินและออโต้รัน, โค้ดฟรี, ลำดับการเล่นใหม่ และสถานะโค้ดบอท D:\Bot หลังถอด Telegram">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="progress-bar" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="กลับขึ้นด้านบน">
+        <span class="brand-mark" aria-hidden="true">🍪</span>
+        <span class="brand-text">
+          <strong>CookieRun Classic Guide</strong>
+          <small>New Account · Reroll · Auto Farm · Bot Status</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="#overview">ภาพรวม</a>
+        <a href="#fresh-start">เริ่มใหม่</a>
+        <a href="#treasures">สมบัติ</a>
+        <a href="#builds">เซ็ตฟาร์ม</a>
+        <a href="#codes">โค้ด/รายวัน</a>
+        <a href="#bot-code">สถานะบอท</a>
+        <a href="#bot-howto">วิธีใช้บอท</a>
+        <a href="#sources">แหล่งข้อมูล</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="เปิด/ปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-content hero-grid">
+      <div class="hero-copy">
+      <div class="eyebrow">อัปเดต 28 ธันวาคม 2026 · CookieRun Classic (com.devsisters.crg) · บอท v1.4.21 (ถอด Telegram แล้ว)</div>
+      <h1>
+        เริ่มไอดีใหม่ให้ปัง ฟาร์มเงินให้ไว
+        <span>คู่มือละเอียด + โค้ดบอท D:\Bot ส่วนไหนยังใช้ได้</span>
+      </h1>
+      <p class="lede">
+        รวมทุกเรื่องที่ต้องรู้หลังไอดีโดนแบนย้อนหลัง: <strong>สมบัติที่ควรรีรอล</strong>,
+        <strong>คุกกี้/เพ็ท/สมบัติสำหรับฟาร์มเงินและออโต้รัน</strong>, โค้ดฟรี, ลำดับการเล่นไอดีใหม่,
+        และเช็กลิสต์ว่าโค้ดใน <code>D:\Bot</code> ยังทำงานส่วนไหนได้บ้าง (รวมถึงสิ่งที่ยังต้องทำเองกับไอดีใหม่)
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#treasures">🏅 ดูสมบัติที่ต้องรีรอล</a>
+        <a class="btn ghost" href="#bot-code">🔍 โค้ดส่วนไหนยังใช้ได้?</a>
+        <a class="btn ghost" href="#builds">💰 ดูเซ็ตฟาร์มเงิน</a>
+      </div>
+      <div class="chips" aria-label="สรุปสั้น">
+        <span class="chip">🥔 Potato Salad + Tater Trader</span>
+        <span class="chip">🏅 Victor's Feather Laurel Wreath</span>
+        <span class="chip">🧪 179 tests ผ่าน</span>
+        <span class="chip">✈️ ไม่มี Telegram แล้ว</span>
+        <span class="chip">🇹🇭 เกมเพิ่มภาษาไทย พ.ย. 2026</span>
+      </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero.svg" alt="คุกกี้ตัวน้อยวิ่งเก็บเหรียญทองบนเส้นทางขนม พร้อมหีบสมบัติและช่อชัยชนะ" width="800" height="600">
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- ================= OVERVIEW ================= -->
+    <section class="section" id="overview">
+      <div class="section-head">
+        <span class="kicker">01 · ภาพรวม</span>
+        <h2>สรุป 30 วินาที</h2>
+        <p class="section-sub">ถ้าไม่อยากอ่านยาว: นี่คือคำตอบหลักสำหรับไอดีใหม่และการปล่อยบอทฟาร์ม ณ สิ้นปี 2026</p>
+      </div>
+
+      <div class="tldr-grid">
+        <article class="tldr-card">
+          <div class="tldr-icon" aria-hidden="true">🥔</div>
+          <div class="tldr-label">คุกกี้ฟาร์มเงินตัวท็อป</div>
+          <div class="tldr-value">Potato Salad Cookie</div>
+          <div class="tldr-note">คู่กับเพ็ท <strong>Tater Trader</strong> และไม้ 2 <strong>Buttercream Choco Cookie</strong> — คู่มือไทย ก.ค. 2026 และคอมมูนิตี้ KR ยังใช้ถึง ธ.ค. 2026</div>
+        </article>
+
+        <article class="tldr-card berry">
+          <div class="tldr-icon" aria-hidden="true">🏅</div>
+          <div class="tldr-label">สมบัติที่ควรรีรอลก่อน</div>
+          <div class="tldr-value">Victor's Feather Laurel Wreath</div>
+          <div class="tldr-note">แม่เหล็กแรงขึ้นตามเลเวล + ชุบชีวิต 2 ครั้ง (30–40 HP) — รองลงมาคือ Backpack / Coin Wallet / Sour Soda / Vita Vita Drink</div>
+        </article>
+
+        <article class="tldr-card green">
+          <div class="tldr-icon" aria-hidden="true">💰</div>
+          <div class="tldr-label">เซ็ตฟาร์มเงินเต็มรูปแบบ</div>
+          <div class="tldr-value">Wreath + Coin Wallet + Sour Soda</div>
+          <div class="tldr-note">บูสต์ Double Coins · -15% HP Drain · Magnetic Aura → คู่มือการันตี <strong>หลักแสนเหรียญ/รอบ</strong></div>
+        </article>
+
+        <article class="tldr-card purple">
+          <div class="tldr-icon" aria-hidden="true">🤖</div>
+          <div class="tldr-label">สถานะโค้ด D:\Bot</div>
+          <div class="tldr-value">ใช้ได้เกือบทั้งหมด</div>
+          <div class="tldr-note">24 stage ทำงาน, 179 tests ผ่าน — ติดแค่หน้า onboarding/หน้าแบนของไอดีใหม่ที่ยังไม่มีในโค้ด ต้องพาเข้า Main Menu เองก่อน</div>
+        </article>
+      </div>
+
+      <div class="fact-strip" aria-label="ข้อมูลเกม ณ ธันวาคม 2026">
+        <div class="fact">
+          <small>เปิดตัว Global</small>
+          <strong>25 มิ.ย. 2026</strong>
+        </div>
+        <div class="fact">
+          <small>เพิ่มภาษาไทย</small>
+          <strong>1 พ.ย. 2026</strong>
+        </div>
+        <div class="fact">
+          <small>คอนเทนต์ล่าสุด</small>
+          <strong>Episode 8 “Silver Snowfield Village” · 22 ธ.ค. 2026</strong>
+        </div>
+        <div class="fact">
+          <small>ข้อกำหนดของบอท</small>
+          <strong>LDPlayer 1280×720 + ADB</strong>
+        </div>
+      </div>
+
+      <div class="callout warn mt-16">
+        <span class="ico" aria-hidden="true">⚠️</span>
+        <div>
+          <strong>อ่านก่อนใช้บอท:</strong> การใช้โปรแกรมอัตโนมัติกับ CookieRun Classic อาจขัดกับข้อกำหนดการใช้งานของเกม
+          และมีความเสี่ยง<b>โดนแบนย้อนหลัง</b>ได้ (ซึ่งเป็นเหตุผลที่ไอดีเดิมโดนแบน) ตัวเลขเหรียญและเมต้าทั้งหมดในคู่มือนี้เป็นข้อมูล ณ วันที่ระบุ
+          เกมอาจปรับสมดุลหรือ UI ได้ทุกแพตช์ — ใช้วิจารณญาณและความเสี่ยงของคุณเอง
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FRESH START ================= -->
+    <section class="section" id="fresh-start">
+      <div class="section-head">
+        <span class="kicker">02 · เริ่มไอดีใหม่</span>
+        <h2>ขั้นตอนรีรอล &amp; เริ่มบัญชีใหม่แบบละเอียด</h2>
+        <p class="section-sub">
+          หลักคิด: <strong>รีรอลให้ได้สมบัติตั้งต้นที่ดีก่อนผูกบัญชี</strong> แล้วค่อยใช้บอท/เล่นจริงปั้นเงิน
+          (สรุปจากคู่มือรีไอดี Thisisgame 8 ก.ค. 2026 + ข้อมูลตู้จาก cookierundb)
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="timeline">
+          <article class="step">
+            <div class="step-num">0</div>
+            <div>
+              <h3>เตรียมตัว: จะรีรอลต้องเล่นแบบ Guest <span class="badge warn">สำคัญ</span></h3>
+              <p>ตอนเปิดเกมครั้งแรก <strong>อย่าเพิ่งผูกบัญชี</strong> Google / Apple ID / DevPlay เพราะถ้าผูกแล้วจะรีเซ็ตไอดีไม่ได้
+              (ต้องลบบัญชีที่ผูกไว้ก่อน) — เล่นเป็น Guest ไปจนกว่าจะพอใจผลรีรอล</p>
+              <p class="muted small">ถ้าเคยผูกบัญชีไปแล้วและอยากเริ่มใหม่จริง ๆ ต้องลบบัญชีเดิมผ่านเมนูตั้งค่าบัญชีของเกม/DevPlay ก่อน</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>ข้าม Tutorial ให้เร็วที่สุด</h3>
+              <p>ช่วงโหมดฝึกสอนให้กดข้ามฉาก/บทสนทนาที่ข้ามได้ เพื่อไปถึงจุดที่เปิดกล่องสมบัติและรับของฟรีให้ไว</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>เก็บของฟรีจาก Mailbox ทั้งหมด</h3>
+              <p>เข้า Mailbox แล้วกดรับรางวัลเริ่มต้นทุกอย่าง — จะได้ <strong>Supreme Treasure Ticket ราว 8 ใบ</strong>
+              (ใช้สุ่มสมบัติจาก Supreme Treasure Chest ได้ฟรี) รวมถึงคริสตัล/ตั๋วอื่น ๆ</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>กรอกโค้ดฟรี (เฉพาะโค้ดที่ยังไม่หมดอายุ)</h3>
+              <p>โค้ดที่คู่มือไทยอัปเดตล่าสุด (22 ธ.ค. 2026):</p>
+              <p>
+                <span class="code-pill">COOKIERUNXSUHYEONI
+                  <button class="copy-btn sm" type="button" data-copy="COOKIERUNXSUHYEONI">คัดลอก</button>
+                </span>
+                <span class="badge ok">คริสตัล ×50</span>
+              </p>
+              <p>วิธีกรอก: <strong>Settings → Game Info → คัดลอก Player ID</strong> → ไปที่ <code>coupon.devplay.com/coupon/crg/en</code> หรือเมนู Event Coupon → กรอกโค้ด → รับของใน Mailbox
+              (1 บัญชีใช้ได้ 1 ครั้ง/โค้ด)</p>
+            </div>
+          </article>
+
+          <article class="step core">
+            <div class="step-num">4</div>
+            <div>
+              <h3>สุ่ม Supreme Treasure Chest — ใช้ตั๋วฟรีก่อน <span class="badge star">หัวใจของการรีรอล</span></h3>
+              <ul>
+                <li>ใช้ <strong>ตั๋วฟรีทั้งหมดก่อน</strong> อย่าเพิ่งใช้คริสตัล</li>
+                <li>ถ้าตั๋วหมดแล้วยังไม่ได้เป้า ค่อยใช้คริสตัลเปิดต่อ: ตู้แรก <strong>25 คริสตัล</strong>, ครั้งถัดไป <strong>20 คริสตัล</strong></li>
+                <li>เซ็ต 6+1 ราคา <strong>119 คริสตัล</strong> (7 ชิ้น) การันตี <strong>S อย่างน้อย 3 ชิ้น</strong></li>
+                <li>โอกาสจาก Supreme Chest: <strong>S ประมาณ 50% / A ประมาณ 40%</strong> (ตัวเลขที่เกมเปิดเผย ผ่าน cookierundb)</li>
+                <li>ระหว่างรีรอลไม่ต้องเสียดายคริสตัล เพราะถ้าไม่พอใจยังไงก็จะเริ่มใหม่</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step core">
+            <div class="step-num">5</div>
+            <div>
+              <h3>เช็คผลกับ "ลิสต์เป้าหมายรีรอล"</h3>
+              <ul>
+                <li><strong>ได้ Victor's Feather Laurel Wreath = รีโรลจบ</strong> (เป้าหมายอันดับ 1 ของแทบทุกคน)</li>
+                <li>ได้ <strong>First Grader's Backpack</strong> (สายออโต้), <strong>Jingle-jangle Coin Wallet</strong>, <strong>Sour Soda</strong>, <strong>Dropped Banana Peel</strong> หรือ <strong>Vita Vita Drink</strong> = ใช้ต่อได้คุ้ม</li>
+                <li>สมบัติสายคะแนนล้วน (Canned Red Beans, Rainbow Ginseng ฯลฯ) = ไม่ต้องรีรอลใหม่ เก็บไว้ใช้ทีหลังได้</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num">6</div>
+            <div>
+              <h3>ตัดสินใจ: ผูกบัญชี หรือ รีเซ็ตเริ่มใหม่</h3>
+              <p><strong>พอใจแล้ว → ผูกบัญชีทันที</strong> (DevPlay) ก่อนไปสุ่ม/อัปเกรดต่อ จะได้ไม่หลุดไอดี</p>
+              <p><strong>ยังไม่พอใจ → รีเซ็ต</strong> โดยล้างข้อมูลเกม (Guest) หรือลบ/รีเซ็ตไอดีในอีมูเลเตอร์ แล้วเริ่มขั้นตอนที่ 1 ใหม่</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num">7</div>
+            <div>
+              <h3>หลังผูกบัญชี: เริ่มปั้นไอดีอย่างมีแผน</h3>
+              <ul>
+                <li>อัปสมบัติหลัก <strong>+1 ถึง +3</strong> (สำเร็จ 100% ด้วยเหรียญ) ก่อน — อย่าเพิ่งเสี่ยง +4 เป็นต้นไป</li>
+                <li>เก็บคริสตัลไว้หาสมบัติ/สัตว์เลี้ยง S หรือซื้อคุกกี้ S ตามคู่มือผู้เริ่มต้น</li>
+                <li>ปลดช่องสมบัติให้ครบ 3 ช่องตามเงื่อนไข/คริสตัล</li>
+                <li>ทำภารกิจรายวัน + ส่ง/รับหัวใจ + เก็บโค้ด → ค่อยพาไอดีเข้า Main Menu แล้วปล่อยบอท</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <aside class="card pad aside-art-card" aria-label="เป้าหมายรีรอล">
+          <img class="aside-art" src="assets/reroll.svg" alt="หีบสมบัติเปิดเปล่งแสงพร้อมช่อชัยชนะ กระเป๋าเหรียญ โซดา และเป้การเรียน" width="800" height="600" loading="lazy">
+          <h3 style="margin-bottom:4px;">🏅 เป้าหมายรีรอล</h3>
+          <p class="muted small mb-12">เรียงตามความคุ้มสำหรับสายฟาร์มเงิน + ออโต้</p>
+          <ol class="rank-list">
+            <li class="rank-item top">
+              <span class="rank-num">1</span>
+              <div>
+                <div class="rank-name">Victor's Feather Laurel Wreath</div>
+                <div class="rank-desc">แม่เหล็กแรงขึ้นตามเลเวล + ชุบชีวิต 2 ครั้ง (30–40 HP) — คุ้มที่สุดสำหรับฟาร์มเงินและออโต้</div>
+              </div>
+            </li>
+            <li class="rank-item">
+              <span class="rank-num">2</span>
+              <div>
+                <div class="rank-name">First Grader's Backpack</div>
+                <div class="rank-desc">ตัวใหญ่ขึ้นตอนเป็นยักษ์ + ดึงจากหลุม/ชุบชีวิต 2–3 ครั้ง — หัวใจของสายปล่อยออโต้</div>
+              </div>
+            </li>
+            <li class="rank-item">
+              <span class="rank-num">3</span>
+              <div>
+                <div class="rank-name">Jingle-jangle Coin Wallet</div>
+                <div class="rank-desc">ร่างยักษ์เร็วขึ้น + เปลี่ยนเหรียญเงินเป็นทอง 30–80% (มีเพดาน)</div>
+              </div>
+            </li>
+            <li class="rank-item">
+              <span class="rank-num">4</span>
+              <div>
+                <div class="rank-name">Sour Soda / Dropped Banana Peel</div>
+                <div class="rank-desc">Sour Soda: Magnet เล็ก + เหรียญ +6–8% · Banana Peel: เร็วขึ้น 3–5% + เหรียญ +8–10%</div>
+              </div>
+            </li>
+            <li class="rank-item">
+              <span class="rank-num">5</span>
+              <div>
+                <div class="rank-name">Vita Vita Drink</div>
+                <div class="rank-desc">Magnet เล็ก + ชุบชีวิต 2–3 ครั้ง (10–20 HP) — ตัวเลือกเสริมความอึด</div>
+              </div>
+            </li>
+          </ol>
+          <div class="callout good mt-16 small">
+            <span class="ico" aria-hidden="true">💡</span>
+            <div><strong>จุดหยุดรีรอล:</strong> ได้ Wreath อย่างน้อย 1 ชิ้น ถือว่าคุ้มแล้วค่อยผูกบัญชี — ถ้าได้ S อื่นที่ชอบและเหลือคริสตัลพอใช้ก็หยุดได้เหมือนกัน</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= TREASURES ================= -->
+    <section class="section" id="treasures">
+      <div class="section-head">
+        <span class="kicker">03 · สมบัติ (Treasure)</span>
+        <h2>สมบัติทั้งหมดที่ควรรีรอลและควรรู้</h2>
+        <p class="section-sub">
+          ค่าเอฟเฟกต์เป็นช่วงตามระดับอัปเกรด <strong>+0 ถึง +9</strong> — รวมจากคู่มือ Thisisgame (ก.ค. 2026) และฐานข้อมูล cookierundb
+          ใช้ปุ่มกรองหรือช่องค้นหาเพื่อดูเฉพาะสายที่สนใจ
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="ตัวกรองสมบัติ">
+        <button class="filter-btn active" type="button" data-filter="all">ทั้งหมด</button>
+        <button class="filter-btn" type="button" data-filter="reroll">⭐ รีรอลก่อน</button>
+        <button class="filter-btn" type="button" data-filter="coin">💰 ฟาร์มเงิน</button>
+        <button class="filter-btn" type="button" data-filter="auto">🤖 ออโต้/AFK</button>
+        <button class="filter-btn" type="button" data-filter="score">🎯 คะแนน/อื่น ๆ</button>
+        <input class="search-input" id="treasureSearch" type="search" placeholder="ค้นหาชื่อสมบัติ เช่น Wreath, Wallet, Backpack…" aria-label="ค้นหาสมบัติ">
+      </div>
+
+      <div class="table-wrap">
+        <table id="treasureTable">
+          <thead>
+            <tr>
+              <th>สมบัติ</th>
+              <th>เกรด</th>
+              <th>เอฟเฟกต์ (ตามระดับอัปเกรด)</th>
+              <th>บทบาท</th>
+              <th>คำแนะนำ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-tags="reroll coin auto" data-name="victor's feather laurel wreath ช่อมงกุฎผู้ชนะ มงกุฎขนนก">
+              <th>Victor's Feather Laurel Wreath<br><span class="t-muted">ช่อมงกุฎผู้ชนะ</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>Small Magnet (แรงขึ้นตามเลเวล) + ชุบชีวิต 2 ครั้ง · HP 30 → 40</td>
+              <td>ฟาร์มเงิน / ออโต้ / เอาชีวิตรอด</td>
+              <td><span class="badge star">⭐ รีรอลอันดับ 1</span></td>
+            </tr>
+            <tr data-tags="reroll auto" data-name="first grader's backpack กระเป๋านักเรียน">
+              <th>First Grader's Backpack<br><span class="t-muted">เป้กระเป๋านักเรียน</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>ร่างยักษ์ตัวใหญ่ขึ้น +10–30% + Pit Lift หรือชุบชีวิต 2–3 ครั้ง · HP 10–20 (+9 = 3 ครั้ง 20 HP)</td>
+              <td>ออโต้/AFK (ด่านมีหลุม) / ด่านหอคอย</td>
+              <td><span class="badge star">⭐ แนะนำสำหรับออโต้</span></td>
+            </tr>
+            <tr data-tags="reroll coin" data-name="jingle-jangle coin wallet กระเป๋าเหรียญกรุ๊งกริ๊ง">
+              <th>Jingle-jangle Coin Wallet<br><span class="t-muted">กระเป๋าเหรียญกรุ๊งกริ๊ง</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>ร่างยักษ์: ความเร็วพื้นฐาน +5–10% + เปลี่ยนเหรียญเงินเป็นทอง 30–80% (จำนวนมีเพดาน)</td>
+              <td>ฟาร์มเงิน</td>
+              <td><span class="badge ok">⭐ ดีมาก</span></td>
+            </tr>
+            <tr data-tags="reroll coin" data-name="sour soda โซดาเปรี้ยว">
+              <th>Sour Soda<br><span class="t-muted">โซดาเปรี้ยว</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>Mini Magnetic Aura + เหรียญ +6–8%</td>
+              <td>ฟาร์มเงิน</td>
+              <td><span class="badge ok">ดี</span></td>
+            </tr>
+            <tr data-tags="reroll coin" data-name="dropped banana peel เปลือกกล้วย">
+              <th>Dropped Banana Peel<br><span class="t-muted">เปลือกกล้วยหล่น</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>ความเร็วพื้นฐาน +3–5% + เหรียญ +8–10%</td>
+              <td>ฟาร์มเงิน</td>
+              <td><span class="badge ok">ดี</span></td>
+            </tr>
+            <tr data-tags="reroll auto" data-name="vita vita drink เครื่องดื่มฟื้นพลัง">
+              <th>Vita Vita Drink<br><span class="t-muted">เครื่องดื่มฟื้นพลัง</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>Mini Magnetic Aura + ชุบชีวิต 2–3 ครั้ง · HP 10–20</td>
+              <td>ออโต้ / เสริมความอึด</td>
+              <td><span class="badge ok">ดี</span></td>
+            </tr>
+            <tr data-tags="coin" data-name="bread bag clip ที่หนีบถุงขนมปัง">
+              <th>Bread Bag Clip<br><span class="t-muted">ที่หนีบถุงขนมปัง</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>ร่างยักษ์: ความเร็ว +5–8% + เปลี่ยนเหรียญเงินเป็นทอง 10–60% (มีเพดาน) · Combo กับ Coin Wallet: +5% base speed as Giant</td>
+              <td>ฟาร์มเงิน (ตัวเลือก)</td>
+              <td><span class="badge info">พอใช้</span></td>
+            </tr>
+            <tr data-tags="auto" data-name="forest mushroom lamp ตะเกียงเห็ด enduring mushroom flashlight">
+              <th>Forest Mushroom Lamp<br><span class="t-muted">ตะเกียงเห็ด (อีโวจาก Enduring Mushroom Flashlight)</span></th>
+              <td><span class="badge purple">S</span> <span class="badge gray">Evolved</span></td>
+              <td>ชุบชีวิตแล้วเป็น Giant + Blast 1.5–2.5 วิ · Blessed 2.0–3.0 วิ (ไม่ซ้อนกัน)</td>
+              <td>ออโต้ระดับสูง / ฟาร์มกล่อง</td>
+              <td><span class="badge warn">ไม่จำเป็นสำหรับงบน้อย</span></td>
+            </tr>
+            <tr data-tags="score" data-name="sports bottle ขวดสปอร์ต">
+              <th>Sports Bottle<br><span class="t-muted">ขวดน้ำสปอร์ต</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>Blast นานขึ้น +10–15% + ความเร็วตอน Blast +10–15%</td>
+              <td>คะแนน</td>
+              <td><span class="badge gray">ไว้ทีหลัง</span></td>
+            </tr>
+            <tr data-tags="score" data-name="canned red beans ถั่วแดงกระป๋อง">
+              <th>Canned Red Beans<br><span class="t-muted">ถั่วแดงกระป๋อง</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>+40–90 คะแนน สำหรับเยลลี่ทุกชนิด</td>
+              <td>คะแนน</td>
+              <td><span class="badge gray">ไว้ทีหลัง</span></td>
+            </tr>
+            <tr data-tags="score" data-name="ultra power rainbow ginseng โสมสายรุ้ง">
+              <th>Ultra Power Rainbow Ginseng<br><span class="t-muted">โสมสายรุ้งพลังสุดยอด</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>+50–100 คะแนน สำหรับเยลลี่ทุกชนิด</td>
+              <td>คะแนน</td>
+              <td><span class="badge gray">ไว้ทีหลัง</span></td>
+            </tr>
+            <tr data-tags="score auto" data-name="super tight hair tie ยางรัดผม">
+              <th>Super Tight Hair Tie<br><span class="t-muted">ยางรัดผมแน่นปึ้ก</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>ชุบชีวิต 1 ครั้ง · HP 30–70 + Crush Points +7,300–10,000</td>
+              <td>คะแนน / รอดชีวิต</td>
+              <td><span class="badge gray">ไว้ทีหลัง</span></td>
+            </tr>
+            <tr data-tags="score" data-name="spankin' new saddle อานใหม่">
+              <th>Spankin' New Saddle<br><span class="t-muted">อานม้าใหม่เอี่ยม</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>+200–300 คะแนน/เยลลี่ขณะใช้สกิลขี่ + ลดการลด HP 2–3%</td>
+              <td>สายขี่ / คะแนน</td>
+              <td><span class="badge gray">เฉพาะทาง</span></td>
+            </tr>
+            <tr data-tags="score" data-name="rocky hot dog ฮอทดอกหิน">
+              <th>Rocky Hot Dog<br><span class="t-muted">ฮอทดอกร็อกกี้</span></th>
+              <td><span class="badge purple">S</span></td>
+              <td>Crush Points +9,300–12,000</td>
+              <td>คะแนน</td>
+              <td><span class="badge gray">ไว้ทีหลัง</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-note" id="treasureEmpty">ไม่พบสมบัติที่ตรงกับตัวกรอง/คำค้นหา ลองล้างคำค้นหาหรือเลือก "ทั้งหมด"</div>
+
+      <details class="card mt-16">
+        <summary>📊 อัปเกรด &amp; อีโวสมบัติ + โอกาสออกจากตู้ (ข้อมูลจาก cookierundb)</summary>
+        <div class="details-body">
+          <div class="grid-2">
+            <div>
+              <h4>อัปเกรดสมบัติเกรด S ด้วยเหรียญ</h4>
+              <div class="table-wrap" style="box-shadow:none">
+                <table style="min-width:0">
+                  <thead>
+                    <tr><th>ระดับ</th><th>ค่าใช้จ่าย</th><th>โอกาสสำเร็จ</th><th>อัปด้วยคริสตัล</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>+1</td><td>17,000</td><td>100%</td><td>15</td></tr>
+                    <tr><td>+2</td><td>21,000</td><td>100%</td><td>19</td></tr>
+                    <tr><td>+3</td><td>25,000</td><td>100%</td><td>23</td></tr>
+                    <tr><td>+4</td><td>27,000</td><td>50%</td><td>27</td></tr>
+                    <tr><td>+5</td><td>29,000</td><td>50%</td><td>31</td></tr>
+                    <tr><td>+6</td><td>31,000</td><td>50%</td><td>35</td></tr>
+                    <tr><td>+7</td><td>33,000</td><td>25%</td><td>39</td></tr>
+                    <tr><td>+8</td><td>35,000</td><td>20%</td><td>43</td></tr>
+                    <tr><td>+9</td><td>38,000</td><td>15%</td><td>47</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="t-muted small mt-8">อัปด้วยเหรียญพลาดแล้วได้ Magic Powder คืน; คอลัมน์คริสตัลคืออัปสำเร็จทันที — ตัวเลขเป็นหน่วยเหรียญ/คริสตัล</p>
+            </div>
+            <div>
+              <h4>อีโวสมบัติเกรด S (Evolved / Blessed)</h4>
+              <div class="table-wrap" style="box-shadow:none">
+                <table style="min-width:0">
+                  <thead><tr><th>วิธี</th><th>ค่าใช้จ่าย</th><th>ผลลัพธ์</th></tr></thead>
+                  <tbody>
+                    <tr><td>ใช้เหรียญ</td><td>68,000</td><td>สำเร็จ 30% · พลาด 70% คืน 20 Magic Powder · ไม่มี Big Win</td></tr>
+                    <tr><td>ใช้คริสตัล</td><td>99</td><td>สำเร็จ 100% · Big Win (ได้ Blessed เลย) 30% เพิ่ม 10% ทุกครั้งที่พลาด สูงสุด 80%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 class="mt-16">โอกาสจาก Supreme Treasure Chest</h4>
+              <ul class="small">
+                <li>Supreme draw: <strong>S ~50% / A ~40%</strong> (odds ที่เกมเปิดเผย, ผ่าน cookierundb)</li>
+                <li>เซ็ต 6+1 (119 คริสตัล) การันตี S 3+ ชิ้น: 3S+4A 50.13% · 4S+3A 27.31% · 5S+2A 16.35% · 6S+1A 5.44% · 7S 0.78%</li>
+                <li>สมบัติที่ควรรีรอลส่วนใหญ่ (Wreath, Coin Wallet, Sour Soda, Backpack ฯลฯ) มาจาก Supreme Chest / Treasure Draw S1</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="callout info mt-16">
+        <span class="ico" aria-hidden="true">ℹ️</span>
+        <div>
+          <strong>"เห็ด" ในคลิป/โพสต์คืออะไร?</strong> หมายถึง <strong>Forest Mushroom Lamp</strong> (ตะเกียงเห็ด) สมบัติอีโวที่ได้จาก
+          <strong>Enduring Mushroom Flashlight</strong> แล้วอีโวขึ้นไป — ใช้ในเซ็ตออโต้/ฟาร์มกล่องระดับสูง (เช่นคู่กับ Fire Spirit Cookie)
+          ราคา/วัตถุดิบอีโวค่อนข้างแพง จึงมีคลิป "ไม่ต้องมีเห็ด" สำหรับคนงบน้อยโดยเฉพาะ
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BUILDS ================= -->
+    <section class="section" id="builds">
+      <div class="section-head">
+        <span class="kicker">04 · เซ็ตฟาร์มเงิน &amp; ออโต้รัน</span>
+        <h2>เซ็ตที่ควรใช้กับไอดีใหม่ (และของทดแทนระหว่างทาง)</h2>
+        <p class="section-sub">
+          เลือกตามของที่มี: เซ็ตหลักจากคู่มือไทย (ยืนยันได้) → เซ็ตออโต้/AFK จากคอมมูนิตี้ → เซ็ตอีโว/วิ้งสำหรับคนของพร้อม
+          ตัวเลขเหรียญเป็น "<strong>ผลที่ผู้เล่นรายงาน</strong>" ไม่ใช่การรับประกัน
+        </p>
+      </div>
+
+      <div class="build-grid">
+        <article class="build-card featured">
+          <img class="build-thumb" src="assets/coin-farm.svg" alt="คุกกี้ขี่มอเตอร์ไซค์ส่งผักพร้อมเหรียญทองและเพื่อนมันฝรั่งหิ้วถุงเหรียญ" width="800" height="600" loading="lazy">
+          <div class="build-ribbon">แนะนำ</div>
+          <div class="build-head">
+            <h3 class="build-title">เซ็ตฟาร์มเงินหลัก — จัดเต็ม</h3>
+            <div class="build-tags">
+              <span class="badge ok">✅ คู่มือ Thisisgame</span>
+              <span class="badge gray">ก.ค. 2026</span>
+            </div>
+          </div>
+          <div class="build-slots">
+            <div class="slot"><span class="slot-label">คุกกี้หลัก</span><span class="slot-value">Potato Salad Cookie<small>สกิลโยนพรมเก็บเหรียญ + เติมเกจเขียว → ขี่มอเตอร์ไซค์ส่งของไปแดนสลัดมันฝรั่ง เหยียบมันฝรั่ง/มายองเนสได้เหรียญกระจาย</small></span></div>
+            <div class="slot"><span class="slot-label">ไม้ 2 (Relay)</span><span class="slot-value">Buttercream Choco Cookie<small>สกิลเพิ่มเหรียญที่ได้รับสูงสุด 25% + พาสซีฟเหรียญ +5%</small></span></div>
+            <div class="slot"><span class="slot-label">เพ็ท</span><span class="slot-value">Tater Trader<small>สร้างเยลลี่ขนาดยักษ์ล้อมรอบด้วยเหรียญ + โบนัสเหรียญตามความเร็ว (คอมโบกับ Potato Salad)</small></span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 1</span><span class="slot-value">Victor's Feather Laurel Wreath<small>แม่เหล็กแรงขึ้น + ชุบชีวิต 2 ครั้ง (30–40 HP)</small></span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 2</span><span class="slot-value">Jingle-jangle Coin Wallet<small>ร่างยักษ์เร็วขึ้น 5–10% + เปลี่ยนเหรียญเงินเป็นทอง 30–80%</small></span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 3</span><span class="slot-value">Sour Soda<small>Mini Magnetic Aura + เหรียญ +6–8%</small></span></div>
+            <div class="slot"><span class="slot-label">บูสต์</span><span class="slot-value">Double Coins · -15% HP Drain · Magnetic Aura</span></div>
+          </div>
+          <div class="build-result">
+            <strong>หลักแสนเหรียญ/รอบ</strong>
+            ตามคู่มือไทย "การันตีหลักแสน" เมื่อมีครบทั้งคุกกี้ เพ็ท สมบัติ และบูสต์ตามเซ็ต
+          </div>
+          <div class="build-actions">
+            <button class="copy-btn" type="button" data-copy="เซ็ตฟาร์มเงินหลัก CookieRun Classic: Potato Salad Cookie (หลัก) + Buttercream Choco Cookie (ไม้ 2) + Tater Trader (เพ็ท) + Victor's Feather Laurel Wreath + Jingle-jangle Coin Wallet + Sour Soda | บูสต์: Double Coins, -15% HP Drain, Magnetic Aura">📋 คัดลอกเซ็ต</button>
+          </div>
+        </article>
+
+        <article class="build-card">
+          <img class="build-thumb" src="assets/auto-run.svg" alt="คุกกี้ตัวน้อยนอนสบายบนพรมวิเศษที่ลอยอัตโนมัติ พร้อมตัวช่วยดึงเหรียญขึ้นจากหลุม" width="800" height="600" loading="lazy">
+          <div class="build-head">
+            <h3 class="build-title">เซ็ตออโต้/AFK — ปล่อยรันไม่ต้องกด</h3>
+            <div class="build-tags">
+              <span class="badge info">🎮 ฟีดแบ็กคอมมูนิตี้/คลิป</span>
+              <span class="badge gray">ส.ค.–ก.ย. 2026</span>
+            </div>
+          </div>
+          <div class="build-slots">
+            <div class="slot"><span class="slot-label">คุกกี้หลัก</span><span class="slot-value">Potato Salad Cookie</span></div>
+            <div class="slot"><span class="slot-label">ไม้ 2</span><span class="slot-value">Buttercream Choco Cookie <small>(ถ้ามี; ใส่เพิ่มโบนัสเหรียญตอนจบ)</small></span></div>
+            <div class="slot"><span class="slot-label">เพ็ท</span><span class="slot-value">Tater Trader</span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 1</span><span class="slot-value">Victor's Feather Laurel Wreath</span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 2</span><span class="slot-value">First Grader's Backpack<small>ดึงจากหลุม/ชุบชีวิต 2–3 ครั้ง + ตัวใหญ่ขึ้นตอนเป็นยักษ์</small></span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 3</span><span class="slot-value">ปรับตามงบ<small>Jingle-jangle Coin Wallet / Sour Soda / สมบัติเพิ่มเหรียญหรือดึงหลุม-เก็บกล่องที่มี</small></span></div>
+            <div class="slot"><span class="slot-label">บูสต์</span><span class="slot-value">Double Coins (+ ตามเซ็ตที่ใช้จริง)</span></div>
+          </div>
+          <div class="build-result">
+            <strong>90,000–100,000+ เหรียญ/รอบ</strong>
+            verSol (ส.ค. 2026): 90k–100k แบบไม่ต้องมีเห็ด ใช้สมบัติหาง่าย · OhBankz: 80K+ (Wreath Evo, Dropped Banana Peel +9, Banana Milk Evo)
+          </div>
+          <div class="build-actions">
+            <button class="copy-btn" type="button" data-copy="เซ็ตออโต้/AFK CookieRun Classic: Potato Salad Cookie + Buttercream Choco Cookie (ไม้ 2) + Tater Trader + Victor's Feather Laurel Wreath + First Grader's Backpack + (Jingle-jangle Coin Wallet / Sour Soda / สมบัติเพิ่มเหรียญ) | บูสต์: Double Coins">📋 คัดลอกเซ็ต</button>
+          </div>
+        </article>
+
+        <article class="build-card">
+          <img class="build-thumb" src="assets/evo.svg" alt="สมบัติระดับอีโวเรืองแสง ได้แก่ มงกุฎทอง กระป๋องโซดา และกระเป๋าเหรียญมีปีก" width="800" height="600" loading="lazy">
+          <div class="build-head">
+            <h3 class="build-title">สายจัดเต็ม อีโว + วิ้ง (ไม่กดฟาส)</h3>
+            <div class="build-tags">
+              <span class="badge warn">คอมมูนิตี้ ต.ค. 2026</span>
+              <span class="badge gray">ต้องมีของแรง</span>
+            </div>
+          </div>
+          <div class="build-slots">
+            <div class="slot"><span class="slot-label">สมบัติ 1</span><span class="slot-value">Hyper Neon Soda Zero <small>(Evo +9)</small></span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 2</span><span class="slot-value">Vita Vita Plus Drink <small>(Evo +9)</small></span></div>
+            <div class="slot"><span class="slot-label">สมบัติ 3</span><span class="slot-value">Blessed Fat Rich Coin Wallet <small>(วิ้ง / Evo +9)</small></span></div>
+            <div class="slot"><span class="slot-label">คุกกี้/เพ็ท</span><span class="slot-value">ตามเมต้าสายฟาร์มเงิน <small>(โพสต์ต้นฉบับไม่ได้ระบุตายตัว — มักเป็นสายมันบด/สลัด)</small></span></div>
+            <div class="slot"><span class="slot-label">เงื่อนไข</span><span class="slot-value">ด่าน 1 · ไม่กด Fast Start · ตามโพสต์แนะนำปิดชีสเค้ก</span></div>
+          </div>
+          <div class="build-result">
+            <strong>~125,000–130,000 เหรียญ/รอบ (ไม่เกิน 4 นาที)</strong>
+            รายงานจากโพสต์ CookieRun Classic Thailand Community (ต.ค. 2026) — บางรอบแกว่งลงมา 87–90k หากเซ็ต/บูสต์ไม่ตรง
+          </div>
+          <div class="build-actions">
+            <button class="copy-btn" type="button" data-copy="เซ็ตอีโว/วิ้ง ด่าน 1 (ไม่กดฟาส): Hyper Neon Soda Zero (Evo+9) + Vita Vita Plus Drink (Evo+9) + Blessed Fat Rich Coin Wallet (Evo+9) — รายงาน ~125k–130k/รอบ">📋 คัดลอกเซ็ต</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-3 mb-16">
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🧠</span>
+          <h3>ทำไม Potato Salad ถึงแรง</h3>
+          <p>สกิลโยนพรมสร้างเหรียญ + เติมเกจเขียว เมื่อเต็มจะขี่มอเตอร์ไซค์ส่งของไปแดนสลัดมันฝรั่งที่มีมันฝรั่ง/มายองเนสเต็มไปหมด —
+          เหยียบแล้วมีเหรียญกระจายออกมา และยังจับคู่กับ Tater Trader ได้เต็ม ๆ</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🧲</span>
+          <h3>หัวใจของฟาร์มเงิน: 3 อย่าง</h3>
+          <p>คู่มือไทยสรุปหลักการไว้ชัด: <strong>(1)</strong> เพิ่ม % เหรียญที่ได้รับ <strong>(2)</strong> วิ่งได้นานขึ้น (ชุบชีวิต/HP)
+          <strong>(3)</strong> ดูดเหรียญให้เก็บได้มากขึ้น (Magnet) — Wreath + Wallet + Sour Soda ตอบโจทย์ครบทั้งสาม</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🕳️</span>
+          <h3>สายออโต้ต้องมีตัวดึงหลุม</h3>
+          <p>ถ้าปล่อยวิ่งเองโดยไม่กดกระโดด อย่างน้อย 1 ช่องต้องเป็นสมบัติที่ช่วยดึงของ/เหรียญจากหลุมหรือชุบชีวิต
+          (Wreath, First Grader's Backpack) ไม่งั้นเหรียญ/กล่องที่หล่นในหลุมจะหายไปทุกครั้ง</p>
+        </div>
+      </div>
+
+      <h3 class="mb-8">ยังไม่มีของครบ ทำยังไงดี?</h3>
+      <div class="table-wrap mb-16">
+        <table>
+          <thead>
+            <tr><th>ของที่ขาด</th><th>ตัวแทนที่ใช้ไปก่อน</th><th>หมายเหตุ</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-strong">Tater Trader (เพ็ท)</td>
+              <td>Coin Scale</td>
+              <td>แปลงคะแนนเป็นเหรียญเป็นระยะ (จำนวนที่แปลงต่อครั้งมีเพดาน) — ตามคู่มือไทย</td>
+            </tr>
+            <tr>
+              <td class="t-strong">Potato Salad Cookie</td>
+              <td>คุกกี้เก็บเหรียญ/เอาชีวิตรอดที่มีอยู่ก่อน</td>
+              <td>ค่อยซื้อ/อัป Potato Salad ทีหลังด้วยเหรียญจาก milestone หรือคริสตัล</td>
+            </tr>
+            <tr>
+              <td class="t-strong">Victor's Feather Laurel Wreath</td>
+              <td>สมบัติแม่เหล็ก/ชุบชีวิต/ดึงหลุมเท่าที่มี</td>
+              <td>First Grader's Backpack ก็ออกจาก Supreme Chest เช่นกัน — ใช้คู่กันได้</td>
+            </tr>
+            <tr>
+              <td class="t-strong">สมบัติ S ตามเซ็ต</td>
+              <td>สมบัติสกิลใกล้เคียง (coin%, magnet, revive)</td>
+              <td>คู่มือไทยแนะนำให้ใช้ของสกิลใกล้เคียงไปก่อน แล้วค่อยอัปเกรดเป็นตัวจริง</td>
+            </tr>
+            <tr>
+              <td class="t-strong">คริสตัล / งบฟรี</td>
+              <td>โฟกัสเหรียญก่อน, เก็บคริสตัลไว้หาสมบัติ/สัตว์เลี้ยง S</td>
+              <td>คู่มือผู้เริ่มต้น: เหรียญคือต้นทุนทุกอย่าง; อย่าใช้คริสตัลพร่ำเพรื่อ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mb-8">ตัวเลขที่เห็นในคอมมูนิตี้ (ไม่ใช่การรับประกัน)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>แหล่ง/เซ็ต</th><th>ตัวเลขที่รายงาน</th><th>เงื่อนไข</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="t-strong">Thisisgame Thailand</span><br><span class="t-muted">ก.ค. 2026 · Potato Salad + Buttercream + Tater Trader + Wreath + Wallet + Sour Soda + บูสต์</span></td>
+              <td class="nowrap"><strong>หลักแสน/รอบ</strong></td>
+              <td>มีของครบตามเซ็ต + บูสต์ Double Coins / -15% HP Drain / Magnetic Aura</td>
+            </tr>
+            <tr>
+              <td><span class="t-strong">verSol (YouTube)</span><br><span class="t-muted">ส.ค. 2026 · เซ็ตออโต้รัน "No Mushroom, No Bounce, Easy Treasures"</span></td>
+              <td class="nowrap"><strong>90,000–100,000</strong></td>
+              <td>ไม่ต้องมีเห็ด ใช้คุกกี้มันบด + สมบัติที่หาไม่ยาก</td>
+            </tr>
+            <tr>
+              <td><span class="t-strong">OhBankz (YouTube)</span><br><span class="t-muted">ก.ย. 2026 · สลัด + มันบด, Wreath Evo, Dropped Banana Peel +9, Banana Milk Evo</span></td>
+              <td class="nowrap"><strong>80K+</strong></td>
+              <td>เซ็ตออโต้รัน</td>
+            </tr>
+            <tr>
+              <td><span class="t-strong">CookieRun Classic Thailand Community (FB)</span><br><span class="t-muted">ต.ค. 2026 · ด่าน 1 เซ็ตอีโว/วิ้ง ไม่กดฟาส</span></td>
+              <td class="nowrap"><strong>~125,000–130,000</strong></td>
+              <td>Hyper Neon Soda Zero + Vita Vita Plus Drink + Blessed Fat Rich Coin Wallet (Evo+9 ทั้งหมด) — บางรอบแกว่ง 87–90k</td>
+            </tr>
+            <tr>
+              <td><span class="t-strong">Nabomb / FRESER / ZealotsX (YouTube/FB)</span><br><span class="t-muted">2026 · รีวิว/สูตรฟาร์มเต็มรูปแบบ</span></td>
+              <td class="nowrap"><strong>240,000–300,000+</strong></td>
+              <td>ของแรง/อัปเต็ม/เล่นเองแบบแอคทีฟ — ไม่ใช่ตัวเลขวันแรกของไอดีใหม่</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="t-muted small mt-8">ตัวเลขต่างกันตามเลเวล/อีโว/วิ้งของสมบัติ, บูสต์, ด่านที่ฟาร์ม, จำนวนกล่อง, และความนิ่งของการกด — ใช้เป็นแนวโน้ม ไม่ใช่ค่าคงที่</p>
+    </section>
+
+    <!-- ================= CODES & DAILY ================= -->
+    <section class="section" id="codes">
+      <div class="section-head">
+        <span class="kicker">05 · โค้ด &amp; กิจวัตรรายวัน</span>
+        <h2>ของฟรีที่ควรเก็บทุกวัน (สายฟรีห้ามพลาด)</h2>
+        <p class="section-sub">โค้ดจากคู่มือ Thisisgame (อัปเดต ธ.ค. 2026) — โค้ดมีอายุ ควรเช็คก่อนใช้ทุกครั้ง</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card pad">
+          <h3>🎁 โค้ดที่ยังอัปเดต</h3>
+          <div class="table-wrap" style="box-shadow:none">
+            <table style="min-width:0">
+              <thead><tr><th>โค้ด</th><th>รางวัล</th><th>อัปเดต</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="code-pill">COOKIERUNXSUHYEONI <button class="copy-btn sm" type="button" data-copy="COOKIERUNXSUHYEONI">คัดลอก</button></span></td>
+                  <td><span class="badge ok">คริสตัล ×50</span></td>
+                  <td class="nowrap">22 ธ.ค. 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="mt-16">โค้ดที่หมดอายุแล้ว (ไม่ต้องเสียเวลา)</h4>
+          <div class="chips">
+            <span class="code-pill expired">WELCOMETOCRCTHAI <span class="badge no">หมดอายุ 30 พ.ย.</span></span>
+            <span class="code-pill expired">COOKIERUNCLASSIC2M <span class="badge no">หมดอายุ 25 ส.ค.</span></span>
+            <span class="code-pill expired">COOKIERUNCLASSIC1M <span class="badge no">หมดอายุ 25 ส.ค.</span></span>
+            <span class="code-pill expired">COOKIERUNCLASSICNO1 <span class="badge no">หมดอายุ 25 ก.ค.</span></span>
+            <span class="code-pill expired">AMAZINGKIWICOOK2 <span class="badge no">27 มิ.ย.</span></span>
+          </div>
+
+          <h4 class="mt-16">วิธีกรอกโค้ด</h4>
+          <ol class="small" style="margin:0;padding-left:20px;color:var(--ink-2)">
+            <li>ในเกมไปที่ <strong>Settings → Game Info</strong> แล้วคัดลอก <strong>Player ID</strong></li>
+            <li>ไปที่ <strong>coupon.devplay.com/coupon/crg/en</strong> (หรือเมนู Event Coupon ในเกม)</li>
+            <li>กรอกโค้ดแล้วยืนยัน (แต่ละบัญชีใช้ได้ 1 ครั้ง/โค้ด)</li>
+            <li>รับของขวัญได้ทันทีที่ <strong>Mailbox</strong></li>
+          </ol>
+          <p class="t-muted small mt-8">ที่มา: Thisisgame Thailand — “รวมโค้ดแจกไอเทมฟรีล่าสุดใน CookieRun Classic (อัปเดต ธ.ค. 2026)”</p>
+        </div>
+
+        <div class="card pad">
+          <h3>📅 กิจวัตรรายวัน &amp; การใช้ทรัพยากร</h3>
+          <div class="grid-2" style="gap:12px">
+            <div class="mini-card" style="box-shadow:none;background:var(--card-2)">
+              <span class="mini-ico" aria-hidden="true">💌</span>
+              <h3 style="font-size:14.5px">ส่ง/รับหัวใจ</h3>
+              <p>หัวใจใช้วิ่ง 1 ดวง/รอบ; รับ-ส่งกับเพื่อนทุกวัน (บอทมีปุ่ม "ส่งหัวใจ" และ "รับหัวใจจากกล่องจดหมาย" ให้ใช้ด้วย)</p>
+            </div>
+            <div class="mini-card" style="box-shadow:none;background:var(--card-2)">
+              <span class="mini-ico" aria-hidden="true">✅</span>
+              <h3 style="font-size:14.5px">Daily Missions + Events</h3>
+              <p>เคลียร์ภารกิจรายวัน + เช็คกิจกรรม/โค้ดใหม่ทุกวัน — แหล่งทรัพยากรหลักของสายฟรี</p>
+            </div>
+            <div class="mini-card" style="box-shadow:none;background:var(--card-2)">
+              <span class="mini-ico" aria-hidden="true">🎁</span>
+              <h3 style="font-size:14.5px">Gift Draw</h3>
+              <p>สะสม Gift Points: ของขวัญรายวัน, ส่งหัวใจ, ชวนเพื่อน, Show Off, แซงคะแนนเพื่อน, ซื้อของในร้าน → ครบ 100 แต้มเปิดฟรี 1 ครั้ง เลือก 1 จาก 5 กล่อง (เหรียญ/คุกกี้/เพ็ท)</p>
+            </div>
+            <div class="mini-card" style="box-shadow:none;background:var(--card-2)">
+              <span class="mini-ico" aria-hidden="true">💎</span>
+              <h3 style="font-size:14.5px">เหรียญ vs คริสตัล</h3>
+              <p>เหรียญ → อัปเกรดคุกกี้/เพ็ท/สมบัติเกรดสูง + HP/เยลลี่/โบนัสไทม์/บูสต์; คริสตัล → เก็บไว้หาสัตว์เลี้ยง/สมบัติ S หรือซื้อคุกกี้ S</p>
+            </div>
+          </div>
+          <h4 class="mt-16">เคล็ดลับจากคู่มือผู้เริ่มต้น (Thisisgame 6 ก.ค. 2026)</h4>
+          <ul class="small" style="margin:0;padding-left:20px;color:var(--ink-2)">
+            <li><strong>เพ็ท:</strong> เริ่มจากตัวที่มี HP Drain เช่น Brain Gum (A) หรือสร้างโพชั่น เช่น Princess's Locket (S); อัปให้ Lv.8 — มีเพ็ท A เล่ม 8 ครบ 5 ตัวจะช่วยเพิ่มโอกาสได้ S จากการฟัก</li>
+            <li><strong>สมบัติ:</strong> ติดได้สูงสุด 3 ช่อง (ปลดช่องตามเงื่อนไขหรือคริสตัล); อัปเกรดได้ทั้งเหรียญ/คริสตัล แต่ไม่ควรลงทุนกับสมบัติเกรดต่ำ</li>
+            <li><strong>คุกกี้/เพ็ท/สมบัติ:</strong> เลือกเกรด S/L เมื่อทำได้ แต่ถ้างบไม่พอ เพ็ท A ที่อัปเต็มก็ช่วยได้มากในช่วงแรก</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOT CODE STATUS ================= -->
+    <section class="section" id="bot-code">
+      <div class="section-head">
+        <span class="kicker">06 · สถานะโค้ดบอท</span>
+        <h2>D:\Bot — โค้ดส่วนไหนยังใช้งานได้บ้าง</h2>
+        <p class="section-sub">
+          ตรวจจากซอร์สโค้ดจริงหลังถอด Telegram (28 ธ.ค. 2026): compile ผ่าน, import ผ่าน, ชุดทดสอบ <strong>179 tests ผ่านทั้งหมด</strong>
+        </p>
+      </div>
+
+      <figure class="status-banner">
+        <img src="assets/bot-status.svg" alt="หุ่นยนต์ตัวน้อยถือแว่นขยายตรวจหน้าจอเกมที่มีเครื่องหมายถูกสีเขียว และเครื่องบินกระดาษที่ค่อย ๆ จางหายไป" width="1200" height="675" loading="lazy">
+      </figure>
+
+      <div class="stat-row">
+        <div class="stat-tile"><span class="dot"></span><div><strong>179 / 179</strong><span>tests ผ่าน</span></div></div>
+        <div class="stat-tile"><span class="dot"></span><div><strong>24</strong><span>stage ที่ตรวจจับได้</span></div></div>
+        <div class="stat-tile"><span class="dot"></span><div><strong>11</strong><span>ตัวเลือก Desired Random Boost</span></div></div>
+        <div class="stat-tile"><span class="dot warn"></span><div><strong>0</strong><span>stage สำหรับ login/onboarding/แบน</span></div></div>
+        <div class="stat-tile"><span class="dot"></span><div><strong>2 แท็บ</strong><span>GUI หลังถอด Telegram</span></div></div>
+      </div>
+
+      <div class="table-wrap mb-16">
+        <table>
+          <thead>
+            <tr><th>ส่วนของโค้ด</th><th>ไฟล์หลัก</th><th>สถานะ</th><th>รายละเอียด / เงื่อนไขการใช้</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-strong">เชื่อมต่อ &amp; ควบคุม LDPlayer ผ่าน ADB</td>
+              <td><code>adb.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>connect, screencap, tap (มี jitter), swipe, BACK, force-stop/start app; หา <code>adb.exe</code> อัตโนมัติ (platform-tools → LDPlayer 14 → LDPlayer 9 → PATH); รองรับ serial <code>emulator-&lt;port&gt;</code> และ timeout 10 วิ</td>
+            </tr>
+            <tr>
+              <td class="t-strong">ตรวจจับหน้าจอ / Stage</td>
+              <td><code>detection.py</code><br><code>config.py</code><br><code>templates/</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span> <span class="badge warn">⚠️ ขึ้นกับ UI</span></td>
+              <td>OpenCV template matching ที่ 1280×720 (24 stage ใน <code>STAGE_TEMPLATES</code>) + heuristic Anti-Bot 6 การ์ด; <strong>template ส่วนใหญ่เป็นภาพหน้าจอภาษาอังกฤษ</strong> — ถ้าเกมอัปเดต UI หรือตั้งภาษาไทย อาจต้องถ่าย template ใหม่/สลับภาษา</td>
+            </tr>
+            <tr>
+              <td class="t-strong">Game loop &amp; จัดการ stage</td>
+              <td><code>bot.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span> <span class="badge no">❌ ไม่มี onboarding</span></td>
+              <td>รองรับ MAINMENU, PURCHASE_ITEM, GAME_START, GAME_RELAY, GAME_COMPLETE, MYSTERY_BOX, CONGRATULATIONS, LEVEL_UP, DAILY_CHECKIN(+BOOST_SET), DAILY_TREASURE, ENTER_LEAGUE, LEAGUE_RESULTS, PREVIOUS_RANK_RESULTS, OVERTAKE_BREAK_SCORE, TOO_MANY_TREASURES, RELIC_COMPLETE, RELIC_CLAIM, PARTY_RUN, NEWS, ANNOUNCEMENT, ANTI_BOT, CONNECTION_LOST, INACTIVE; หน้าไม่รู้จักจะรอ recovery scan 60 วิ → BACK 2 ครั้ง → รีสตาร์ทแอป</td>
+            </tr>
+            <tr>
+              <td class="t-strong">ซื้อไอเทม/เริ่มวิ่ง/Relay/Quick exit</td>
+              <td><code>actions.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>Fast Start, Cookie Relay (เช็คสต็อกจาก badge), Desired Random Boost แบบ Multi-Buy (เลือก/ยกเลิกติ๊ก 11 ตัวเลือก), Play, Pause/Quit เมื่อไม้ 2 เริ่มวิ่ง (Quick exit) หรือรอไม้ 2 ตายเอง</td>
+            </tr>
+            <tr>
+              <td class="t-strong">เก็บรางวัล/ปิดป๊อปอัป/Anti-Bot</td>
+              <td><code>actions.py</code><br><code>bot.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>Mystery Box, Congratulations, Level Up, Daily Check-in/Treasure, League, Relic (เปิด/ปิดการรับอัตโนมัติ), Party Run, News (หา X จาก template), Announcement (ไล่จุด X หลายตำแหน่ง + BACK), Overlay over Main Menu; Anti-Bot เลือกการ์ด jumping/sliding จาก pose score สลับ candidate สูงสุด 3 ครั้ง</td>
+            </tr>
+            <tr>
+              <td class="t-strong">ส่งหัวใจเพื่อน / รับ-ส่งหัวใจ Mailbox</td>
+              <td><code>actions.py</code><br><code>bot.py</code><br><code>main.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>ปุ่มแยกใน GUI หรือ CLI <code>--send-hearts</code> / <code>--mailbox-hearts</code>; ต้องเริ่มที่หน้า Friends leaderboard / Main Menu; มีการสแกนปุ่ม Confirm ซ้ำและกันกดซ้ำตำแหน่งเดิม</td>
+            </tr>
+            <tr>
+              <td class="t-strong">OCR อ่าน Coins / EXP</td>
+              <td><code>result_ocr.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>RapidOCR/ONNX ทำงานในเครื่อง (ไม่อัปภาพขึ้นเซิร์ฟเวอร์) — รอตัวเลขนิ่ง 3 ครั้งติดก่อนสรุป; มี <code>--check-ocr-runtime</code></td>
+            </tr>
+            <tr>
+              <td class="t-strong">สถิติ Mystery Box</td>
+              <td><code>mystery_box_detection.py</code><br><code>bot.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>แยกกล่องไม้/เงิน/ทอง/รุ้ง/ยังแยกไม่ได้; นับเฉพาะป๊อปอัปหลังรอบที่บอทเริ่มและจบเอง; รีเซ็ตทุกครั้งที่กด START BOT</td>
+            </tr>
+            <tr>
+              <td class="t-strong">GUI (หน้าต่างโปรแกรม)</td>
+              <td><code>modern_gui.py</code><br><code>gui.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td>ครบเหมือนเดิม: START/STOP, ทดสอบ ADB, ตัวเลือกเล่น, สถิติกล่อง, Live Activity, Health panel, ปุ่มส่งหัวใจ/Mailbox; <strong>เหลือ 2 แท็บ (ภาพรวม, สถิติกล่อง) หลังถอด Telegram</strong>; START มี preflight ตรวจ ADB/1280×720/Main Menu ก่อนเริ่ม</td>
+            </tr>
+            <tr>
+              <td class="t-strong">CLI</td>
+              <td><code>main.py</code></td>
+              <td><span class="badge ok">✅ ใช้ได้</span></td>
+              <td><code>--console</code>, <code>--run-bot</code>, <code>--send-hearts</code>, <code>--mailbox-hearts</code>, <code>--check-ready</code>, <code>--check-connection</code>, <code>--check-ocr-runtime</code>, <code>--device-ip</code>/<code>--device-port</code></td>
+            </tr>
+            <tr>
+              <td class="t-strong">Telegram Notifier</td>
+              <td><s><code>notifier.py</code></s></td>
+              <td><span class="badge no">❌ ถอดออกแล้ว</span></td>
+              <td>ลบไฟล์ <code>notifier.py</code>, ลบแท็บ "การแจ้งเตือน" และปุ่ม SAVE/TEST SEND ใน GUI, ลบตัวแปร/อีเวนต์ Telegram ใน <code>gui.py</code>, ลบการส่งสรุปใน <code>bot.py</code> (ทั้ง loop หลักและ mailbox), ลบ <code>TELEGRAM_*</code> ใน <code>config.py</code> และลบ <code>telegram_settings.json</code> ออกจาก <code>.gitignore</code> — ไม่มีการเรียก Telegram เหลือในโค้ดแล้ว</td>
+            </tr>
+            <tr>
+              <td class="t-strong">ชุดทดสอบ</td>
+              <td><code>tests/</code></td>
+              <td><span class="badge ok">✅ ผ่าน</span></td>
+              <td>รัน <code>python -m unittest discover -s tests</code> → <strong>Ran 179 tests · OK</strong>; <code>py_compile</code> ผ่าน; import <code>main, bot, gui, modern_gui, config</code> ผ่าน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mb-8">สิ่งที่ยังไม่มีในโค้ด — จุดที่ต้องระวังกับไอดีใหม่/ไอดีโดนแบน</h3>
+      <div class="grid-3 mb-16">
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🪪</span>
+          <h3>หน้า Login / ข้อตกลง / Tutorial / ตั้งชื่อ</h3>
+          <p>ไม่มี template, region หรือ action สำหรับหน้าเหล่านี้ใน <code>config.py</code>/<code>actions.py</code> เลย
+          บอทจึงมองเป็น "หน้าจอไม่รู้จัก" → รอ 60 วิ → กด BACK → รีสตาร์ทแอปวนซ้ำ<strong>ต้องเล่นผ่าน onboarding จนถึง Main Menu ด้วยมือก่อน</strong></p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🚫</span>
+          <h3>หน้าแจ้งระงับ/แบนบัญชี</h3>
+          <p>ไม่มี stage สำหรับตรวจจับหน้าโดนแบน/ระงับบัญชี หากเจอหน้านี้ บอทจะวน unknown screen → BACK → reset app
+          แทนที่จะหยุดและบอกสาเหตุ — ถ้าอยากให้ตรวจแล้วหยุด/แจ้งเตือน ต้องเพิ่ม template + handler</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🇹🇭</span>
+          <h3>ภาษาไทยในเกม (เพิ่ม พ.ย. 2026)</h3>
+          <p>template ของบอทถูกถ่ายจากหน้าจอภาษาอังกฤษเป็นหลัก ถ้าตั้งเกมเป็นภาษาไทย ข้อความบนปุ่ม/หัวข้ออาจไม่ตรง
+          → <strong>แนะนำตั้งเกมเป็นภาษาอังกฤษก่อนใช้บอท</strong> หรือถ่าย template ใหม่จากหน้าจอไทย</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🕹️</span>
+          <h3>กระโดด/สไลด์ระหว่างวิ่ง</h3>
+          <p>ตัวบอทไม่กด W/S หรือปุ่มกระโดด/สไลด์ให้ (ตาม README) — ดูแลแค่เมนู ไอเทม ผลรอบ รางวัล และสถิติ
+          ถ้าจะปล่อยออโต้รันต้องใช้ระบบภายนอก/คีย์แมปเอง (และเซ็ตคุกกี้/สมบัติให้รอดได้แม้ไม่กด)</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🔀</span>
+          <h3>หลายไอดี / สลับบัญชี</h3>
+          <p>ยังไม่มีระบบจัดการหลายบัญชีในตัว — หนึ่ง session ต่อพอร์ต/อีมูเลเตอร์เดียว (ต้องสลับ IP/Port ใน GUI เอง)
+          และ Guest ที่ยังไม่ผูกบัญชีจะผูกกับข้อมูลแอปในเครื่องนั้น</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" aria-hidden="true">🧩</span>
+          <h3>หน้า/ป๊อปอัปใหม่ที่ยังไม่มี template</h3>
+          <p>เช่นอีเวนต์ใหม่หลังแพตช์ → บอทจะลองกด X หลายจุด + BACK + รีสตาร์ท; ถ้ายังไม่ผ่านจะบันทึกภาพลง <code>debug_screens/</code>
+          — ส่งภาพนั้นมาให้ผมทำ template/พิกัดเพิ่มได้</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="callout good">
+          <span class="ico" aria-hidden="true">✅</span>
+          <div>
+            <strong>สรุปการใช้งานกับไอดีใหม่:</strong> ตัวบอท "ใช้งานได้" เกือบทั้งหมดเหมือนเดิม — ข้อจำกัดไม่ใช่บั๊กจากถอด Telegram
+            แต่คือบอทยังไม่มีระบบ onboarding/หน้าแบนสำหรับบัญชีใหม่ ถ้าคุณพาไอดีใหม่มาถึง Main Menu และตั้งค่า 1280×720 ให้เรียบร้อย บอทก็เริ่มทำงานได้ทันที
+          </div>
+        </div>
+        <div class="callout info">
+          <span class="ico" aria-hidden="true">🛠️</span>
+          <div>
+            <strong>ถ้าอยากให้บอทรองรับไอดีใหม่จริง ๆ:</strong> ต้องมีภาพหน้าจอ <strong>1280×720</strong> ของแต่ละหน้า
+            (login/เลือก Guest, ข้อตกลง, tutorial, ตั้งชื่อ, หน้าแจ้งแบน ฯลฯ) + พิกัดปุ่มที่ต้องกด →
+            ผมเพิ่ม template ใน <code>templates/</code>, region/พิกัดใน <code>config.py</code>, stage ใน <code>detection.py</code> และ action/handler ใน <code>actions.py</code> + <code>bot.py</code> พร้อมเทสต์ให้ได้
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOT HOW TO ================= -->
+    <section class="section" id="bot-howto">
+      <div class="section-head">
+        <span class="kicker">07 · วิธีใช้บอท</span>
+        <h2>เริ่มบอทกับไอดีใหม่อย่างถูกขั้นตอน</h2>
+        <p class="section-sub">-checklist แบบติ๊กได้ (บันทึกในเบราว์เซอร์ของคุณอัตโนมัติ) — ใช้ควบคู่กับหน้า GUI ของบอท</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="card pad mb-16">
+            <h3>🚀 ขั้นตอนรันบอท</h3>
+            <ol class="small" style="margin:0;padding-left:20px;color:var(--ink-2);line-height:1.9">
+              <li>ตั้งความละเอียดภายใน LDPlayer เป็น <strong>1280×720</strong> และเปิด ADB debugging</li>
+              <li>เปิด CookieRun Classic ค้างไว้ที่ <strong>Main Menu</strong> (เล่น onboarding/tutorial ให้จบก่อนถ้าเป็นไอดีใหม่)</li>
+              <li>เปิดบอท: ดับเบิลคลิก <code>start_gui.bat</code> หรือรัน <code>python main.py</code> ใน <code>D:\Bot</code> (ถ้าต้องการคอนโซล: <code>python main.py --console</code>)</li>
+              <li>กรอก IP/Port เช่น <code>127.0.0.1:5556</code> → กด <strong>ทดสอบ ADB</strong> ให้ขึ้นความละเอียด 1280×720</li>
+              <li>เลือกตัวเลือกการเล่น (ดูตารางด้านล่าง) → กำหนดจำนวนรอบ (<code>0</code> = ต่อเนื่อง)</li>
+              <li>กด <strong>START BOT</strong> → บอทจะ preflight ตรวจ ADB/1280×720/Main Menu ก่อนเริ่ม; ดูสถานะและเวลาที่ใช้ได้ที่ Live Activity</li>
+              <li>กด <strong>STOP BOT</strong> เมื่อต้องการหยุด (ปิดทั้ง process tree)</li>
+            </ol>
+          </div>
+
+          <div class="card pad">
+            <h3>⚙️ ตัวเลือกในบอทที่ควรตั้งสำหรับสายฟาร์มเงิน</h3>
+            <div class="table-wrap" style="box-shadow:none">
+              <table style="min-width:0">
+                <thead><tr><th>ตัวเลือก</th><th>แนะนำ</th><th>หมายเหตุ</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="t-strong">Desired Random Boost</td>
+                    <td><span class="badge ok">เปิด → Double Coins</span></td>
+                    <td>บอทรองรับ 11 boost: Double Coins, +15% Score Bonus, -15% HP Drain, Revive Once with 80 HP, 70% Crush Chance, +17% Base Speed, Gold Coin Magic, -30% Collision Damage, +20% HP from Potions, Magnetic Aura, 2 Pit Lifts — ตั้ง Multi-Buy/desired boost ในเกมให้ตรงกัน; ตัวที่คู่มือฟาร์มเงินใช้คือ <strong>Double Coins</strong>, <strong>-15% HP Drain</strong>, <strong>Magnetic Aura</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="t-strong">Fast Start</td>
+                    <td><span class="badge info">ตามชอบ</span></td>
+                    <td>ซื้อ+ใช้ Fast Start ก่อน Play (ช่วยประหยัดเวลา แต่เสียเหรียญ/ไอเทม)</td>
+                  </tr>
+                  <tr>
+                    <td class="t-strong">Cookie Relay</td>
+                    <td><span class="badge info">ตามชอบ</span></td>
+                    <td>ซื้อเมื่อสต็อก 0 และใช้เมื่อไม้แรกตาย; มีสวิตช์ "ออกเร็วเมื่อไม้ 2 เริ่มวิ่ง" (ปิด = รอไม้ 2 ตายเอง)</td>
+                  </tr>
+                  <tr>
+                    <td class="t-strong">รับ Relic อัตโนมัติ</td>
+                    <td><span class="badge info">ตามชอบ</span></td>
+                    <td>เปิด = กด Get!/Claim ให้; ปิด = ดองชิ้นส่วน</td>
+                  </tr>
+                  <tr>
+                    <td class="t-strong">จำนวนรอบ</td>
+                    <td><code>0</code> = ต่อเนื่อง</td>
+                    <td>บอทจะรีเซ็ตสถิติทุกครั้งที่กด START BOT</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="t-muted small mt-8">ปุ่มแยกสำหรับรายวัน: <strong>ส่งหัวใจ</strong> (เริ่มที่หน้า Friends) และ <strong>รับหัวใจจากกล่องจดหมาย</strong> (เริ่มที่หน้า Friends/Mailbox) — ไม่เริ่มรอบ ไม่ซื้อไอเทม ไม่รีเซ็ตสถิติ</p>
+          </div>
+        </div>
+
+        <aside class="card pad sticky-card">
+          <h3>✅ เช็กลิสต์ไอดีใหม่ + เริ่มบอท</h3>
+          <div class="check-progress">
+            <div class="check-bar"><i id="checkBar"></i></div>
+            <span class="check-count" id="checkCount">0 / 12</span>
+          </div>
+          <div class="checklist" id="checklist">
+            <label class="check-item"><input type="checkbox" data-check="guest"><span class="check-box">✓</span><span class="check-text">เริ่มแบบ Guest ก่อนผูกบัญชี<small>อย่าเพิ่งผูก Google/Apple/DevPlay ถ้าจะรีรอล</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="tutorial"><span class="check-box">✓</span><span class="check-text">ข้าม tutorial &amp; รับ Mailbox ครบ<small>ได้ Supreme Treasure Ticket ~8 ใบ</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="code"><span class="check-box">✓</span><span class="check-text">กรอกโค้ด COOKIERUNXSUHYEONI<small>+50 คริสตัล (เช็คก่อนว่าไม่หมดอายุ)</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="pulls"><span class="check-box">✓</span><span class="check-text">ใช้ตั๋วฟรีสุ่ม Supreme Chest ก่อน<small>ค่อยใช้คริสตัลถ้ายังไม่ได้เป้า</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="target"><span class="check-box">✓</span><span class="check-text">ได้เป้าหมาย: Wreath / Backpack / Wallet / Sour Soda ฯลฯ<small>ได้ Wreath = รีโรลจบ</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="link"><span class="check-box">✓</span><span class="check-text">ผูกบัญชี (DevPlay) หลังพอใจ<small>ก่อนไปอัปเกรด/สุ่มต่อ</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="upgrade"><span class="check-box">✓</span><span class="check-text">อัปสมบัติหลัก +1 ถึง +3 ก่อน<small>สำเร็จ 100% ด้วยเหรียญ</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="boost"><span class="check-box">✓</span><span class="check-text">ตั้งบูสต์/Multi-Buy ในเกมให้ตรง<small>Double Coins · -15% HP Drain · Magnetic Aura</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="ldplayer"><span class="check-box">✓</span><span class="check-text">LDPlayer 1280×720 + เปิด ADB<small>ทดสอบ ADB ใน GUI ให้ผ่าน</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="mainmenu"><span class="check-box">✓</span><span class="check-text">พาไอดีใหม่มาถึง Main Menu<small>บอทไม่มีระบบ login/tutorial</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="language"><span class="check-box">✓</span><span class="check-text">ตั้งภาษาเกมเป็น EN (ถ้า template ไม่ตรง)<small>หรือถ่าย template ใหม่จากหน้าจอไทย</small></span></label>
+            <label class="check-item"><input type="checkbox" data-check="start"><span class="check-box">✓</span><span class="check-text">กด START BOT และเฝ้าดูรอบแรก<small>ตรวจว่าไม่ติดหน้า popup/anti-bot</small></span></label>
+          </div>
+          <div class="mt-12" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="copy-btn" type="button" id="resetChecklist">↺ รีเซ็ตเช็กลิสต์</button>
+          </div>
+          <p class="t-muted small mt-8">สถานะติ๊กถูกเก็บใน localStorage ของเบราว์เซอร์คุณเท่านั้น</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="kicker">08 · คำถามที่พบบ่อย</span>
+        <h2>FAQ — ไอดีใหม่, รีรอล, บอท</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>ไอดีโดนแบนแล้ว เริ่มใหม่ต้องทำอะไรก่อน?</summary>
+          <div class="faq-body">
+            <p>ลำดับที่แนะนำ: <strong>รีรอลแบบ Guest</strong> ให้ได้สมบัติเป้าหมาย (อย่างน้อย Wreath) → <strong>ผูกบัญชี DevPlay</strong> → ทำ onboarding/tutorial ด้วยมือจนถึง Main Menu → ตั้งค่า 1280×720 + ADB → ค่อยเริ่มบอท</p>
+          </div>
+        </details>
+        <details>
+          <summary>ไม่รีรอลเลย เล่นไอดีใหม่ตรง ๆ ได้ไหม?</summary>
+          <div class="faq-body">
+            <p>ได้ แต่จะปั้นช้ากว่าเพราะขาดสมบัติตั้งต้นที่ดี ระหว่างนี้ใช้ของทดแทนไปก่อน เช่น Coin Scale แทน Tater Trader, ใช้สมบัติแม่เหล็ก/ชุบชีวิตเท่าที่มี และโฟกัสเก็บเหรียญก่อนตามคู่มือผู้เริ่มต้น</p>
+          </div>
+        </details>
+        <details>
+          <summary>ทำไมกด START BOT แล้วขึ้น "Main Menu not detected"?</summary>
+          <div class="faq-body">
+            <p>เพราะ preflight ของบอทตรวจว่าเป็นหน้า Main Menu จริงที่ 1280×720 เท่านั้น สาเหตุที่พบบ่อย: ยังอยู่หน้า onboarding/terms/tutorial, มีป๊อปอัปบังอยู่, ตั้งความละเอียดไม่ตรง, หรือเกมตั้งภาษาไทยแล้ว template ไม่ตรง — แก้ให้ถึง Main Menu ก่อนแล้วค่อยกด START ใหม่</p>
+          </div>
+        </details>
+        <details>
+          <summary>ทำไมบอทวนรีสตาร์ทแอปไม่หยุด?</summary>
+          <div class="faq-body">
+            <p>บอทเจอ "หน้าจอไม่รู้จัก" ติดกัน (เช่น หน้า login, tutorial, หน้าแจ้งระงับบัญชี, ป๊อปอัปอีเวนต์ใหม่ที่ไม่มี template) ระบบจะรอ recovery scan 60 วิ → BACK 2 ครั้ง → รีสตาร์ทแอป วนไปเรื่อย ๆ หากเป็นหน้าใหม่ ให้ส่งภาพหน้าจอ 1280×720 (ใน <code>debug_screens/</code>) มาเพิ่ม template ได้</p>
+          </div>
+        </details>
+        <details>
+          <summary>ทำไมตัวเลขเหรียญได้ไม่เท่าคลิป 300k?</summary>
+          <div class="faq-body">
+            <p>ตัวเลขในคลิปส่วนใหญ่มาจากบัญชีที่สมบัติ <strong>อีโว/วิ้ง/+9</strong> ครบ บูสต์เต็ม และ/หรือเล่นเองแบบแอคทีฟ — ไอดีใหม่ที่เพิ่งเริ่มจะได้น้อยกว่า (เช่น 80k–100k ในเซ็ตออโต้/งบน้อย) และตัวเลขยังแกว่งตามด่านและความนิ่งของรอบอีกด้วย</p>
+          </div>
+        </details>
+        <details>
+          <summary>ใช้บอทแล้วจะโดนแบนซ้ำอีกไหม?</summary>
+          <div class="faq-body">
+            <p>มีความเสี่ยง — การใช้โปรแกรมช่วยเล่นอัตโนมัติมักขัดข้อกำหนดของเกม และเกมมีประวัติแบนย้อนหลัง ตัวบอทมี randomized tap jitter และการหน่วงเวลา แต่ไม่ได้การันตีความปลอดภัยด้านบัญชี ถ้าไม่อยากเสี่ยง แนะนำใช้ปุ่มที่เป็นงานกิจวัตร (ส่งหัวใจ/รับ Mailbox) หรือเล่นเองตามปกติ</p>
+          </div>
+        </details>
+        <details>
+          <summary>Telegram หายไปไหน?</summary>
+          <div class="faq-body">
+            <p>ถอดออกตามคำสั่ง: ลบ <code>notifier.py</code>, ลบแท็บ/ปุ่ม/ตัวแปร Telegram ใน GUI, ลบการส่งสรุปใน <code>bot.py</code>, ลบ <code>TELEGRAM_*</code> ใน <code>config.py</code> และลบ <code>telegram_settings.json</code> ออกจาก <code>.gitignore</code> — ฟังก์ชันอื่นของบอทไม่กระทบ (179 tests ผ่าน)</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section class="section" id="sources">
+      <div class="section-head">
+        <span class="kicker">09 · แหล่งข้อมูล</span>
+        <h2>ที่มาของข้อมูล (เข้าถึง 28 ธ.ค. 2026)</h2>
+        <p class="section-sub">ตัวเลขจากคู่มือ/ฐานข้อมูลเกมคือส่วนที่เชื่อถือได้มากกว่า; ตัวเลขจากคลิป/คอมมูนิตี้เป็น "ฟีดแบ็กผู้เล่น" ตามที่ระบุในเนื้อหา</p>
+      </div>
+
+      <div class="source-grid">
+        <a class="source-card" href="https://thisisgamethailand.com/games/cookierun-classic-coin-farming-techniques/" target="_blank" rel="noopener">
+          <span class="source-site">Thisisgame Thailand</span>
+          <span class="source-title">เทคนิคการฟาร์มเหรียญให้ได้หลักแสนในเกม CookieRun Classic</span>
+          <span class="source-meta">10 ก.ค. 2026 · เซ็ต Potato Salad + Buttercream + Tater Trader + Wreath + Wallet + Sour Soda + บูสต์</span>
+        </a>
+        <a class="source-card" href="https://thisisgamethailand.com/games/mobile/how-to-reset-cookierun-classic/" target="_blank" rel="noopener">
+          <span class="source-site">Thisisgame Thailand</span>
+          <span class="source-title">แนะนำวิธีรีไอดี CookieRun Classic เพื่อหาสมบัติดี ๆ ไว้ใช้งาน</span>
+          <span class="source-meta">8 ก.ค. 2026 · ขั้นตอนรีรอล, รายชื่อสมบัติเด่น, Guest → Skip → Mailbox → Supreme</span>
+        </a>
+        <a class="source-card" href="https://thisisgamethailand.com/games/cookierun-classic-beginners-guide/" target="_blank" rel="noopener">
+          <span class="source-site">Thisisgame Thailand</span>
+          <span class="source-title">คู่มือแนะนำการเล่นสำหรับผู้เล่นใหม่ในเกม CookieRun Classic</span>
+          <span class="source-meta">6 ก.ค. 2026 · พื้นฐานเกม, Gift Draw, เหรียญ/คริสตัล, เพ็ท, สมบัติ</span>
+        </a>
+        <a class="source-card" href="https://thisisgamethailand.com/games/cookierun-classic-codes/" target="_blank" rel="noopener">
+          <span class="source-site">Thisisgame Thailand</span>
+          <span class="source-title">รวมโค้ดแจกไอเทมฟรีล่าสุดใน CookieRun Classic (อัปเดต ธ.ค. 2026)</span>
+          <span class="source-meta">อัปเดต ธ.ค. 2026 · COOKIERUNXSUHYEONI (50 คริสตัล) + โค้ดหมดอายุ + วิธีกรอก</span>
+        </a>
+        <a class="source-card" href="https://thisisgamethailand.com/games/cookierun-classic-thai-language-update/" target="_blank" rel="noopener">
+          <span class="source-site">Thisisgame Thailand</span>
+          <span class="source-title">CookieRun Classic อัปเดตเพิ่มภาษาไทย พร้อมเปิดเพจไทยแล้ว</span>
+          <span class="source-meta">1 พ.ย. 2026 · ที่มาของคำเตือนเรื่องภาษาไทยกับ template บอท</span>
+        </a>
+        <a class="source-card" href="https://cookierun.wiki/w/Cookie_Run_Classic" target="_blank" rel="noopener">
+          <span class="source-site">Cookie Run Wiki</span>
+          <span class="source-title">Cookie Run Classic</span>
+          <span class="source-meta">เปิดตัว Global 25 มิ.ย. 2026 · แพ็กเกจ com.devsisters.crg · ระบบ DevPlay</span>
+        </a>
+        <a class="source-card" href="https://cookierundb.com/gacha/treasure-draw" target="_blank" rel="noopener">
+          <span class="source-site">cookierundb.com</span>
+          <span class="source-title">Treasure Draw — odds, upgrade costs &amp; success, evolution</span>
+          <span class="source-meta">Supreme S ~50% / A ~40% · 6+1 Set การันตี S 3+ · อัป +1..+9 และอีโว</span>
+        </a>
+        <a class="source-card" href="https://cookierundb.com/treasures/victor-s-feather-laurel-wreath" target="_blank" rel="noopener">
+          <span class="source-site">cookierundb.com</span>
+          <span class="source-title">Victor's Feather Laurel Wreath · Jingle-jangle Coin Wallet · Sour Soda · First Grader's Backpack</span>
+          <span class="source-meta">หน้าเอฟเฟกต์สมบัติตามระดับ +0 ถึง +9 (ลิงก์แยกในเว็บ: /treasures/…)</span>
+        </a>
+        <a class="source-card" href="https://www.cookierunhub.com/" target="_blank" rel="noopener">
+          <span class="source-site">CookieRunHUB</span>
+          <span class="source-title">คอมมูนิตี้คอมโบ Cookie Run (KR) — EP8 ยังใช้ Potato Salad + Tater Trader</span>
+          <span class="source-meta">ธ.ค. 2026 · อัปเดต Episode 8 “Silver Snowfield Village” 22 ธ.ค. 2026; คอมโบ EP1 Coin ใช้ Potato Salad + Buttercream + Tater Trader</span>
+        </a>
+        <a class="source-card" href="https://www.youtube.com/results?search_query=verSol+Cookierun+Classic+auto+run+no+mushroom" target="_blank" rel="noopener">
+          <span class="source-site">YouTube (คอมมูนิตี้)</span>
+          <span class="source-title">verSol — Auto-run Coin Farming Guide: No Mushroom, No Bounce, Easy Treasures · OhBankz · Boxygen · Nabomb · FRESER</span>
+          <span class="source-meta">ส.ค.–ก.ย. 2026 · ตัวเลข 90k–100k / 80K+ / เซ็ตงบน้อย EP2, EP3, EP7</span>
+        </a>
+        <a class="source-card" href="https://www.facebook.com/groups/" target="_blank" rel="noopener">
+          <span class="source-site">คอมมูนิตี้ไทย (Facebook)</span>
+          <span class="source-title">CookieRun Classic Thailand Community — Auto Run ด่าน 1 เซ็ตฟาร์มเงิน (ไม่กดฟาส) ~125k–130k/รอบ</span>
+          <span class="source-meta">ต.ค. 2026 · Hyper Neon Soda Zero + Vita Vita Plus Drink + Blessed Fat Rich Coin Wallet (Evo+9)</span>
+        </a>
+        <a class="source-card" href="https://www.cookierunbot.com/articles/auto-farm-coins-cookie-run-classic" target="_blank" rel="noopener">
+          <span class="source-site">CookieRunBot (บทความ)</span>
+          <span class="source-title">ฟาร์มเหรียญ Cookie Run Classic อัตโนมัติ (Auto Farm / Auto Run)</span>
+          <span class="source-meta">อัปเดต ต.ค. 2026 · นิยาม auto farm/auto run ที่คอมมูนิตี้ใช้</span>
+        </a>
+      </div>
+
+      <div class="callout mt-16">
+        <span class="ico" aria-hidden="true">📝</span>
+        <div>
+          <strong>หมายเหตุความน่าเชื่อถือ:</strong> ข้อมูลจาก Thisisgame และ cookierundb เป็นข้อมูลที่อ้างอิงตัวเลข/เอฟเฟกต์ในเกมได้ค่อนข้างชัด
+          ส่วนตัวเลขเหรียญจาก YouTube/Facebook เป็นรายงานของผู้เล่นแต่ละคน (ขึ้นกับของ/เลเวล/แพตช์) และข้อมูลบางส่วน เช่น ราคาตู้ 25/20/119 คริสตัล
+          รวบรวมจากหน้า wiki/Database ที่อ้างอิงข้อมูลในเกม — ควรเช็คในเกมอีกครั้งก่อนใช้คริสตัลจริง
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CookieRun Classic — New Account Guide</strong><br>
+        จัดทำ 28 ธันวาคม 2026 · สำหรับใช้ส่วนตัวคู่กับโปรเจกต์ <code>D:\Bot</code>
+      </div>
+      <div>
+        ไม่มีความเกี่ยวข้องกับ Devsisters · ชื่อเกม/ภาพในเกมเป็นลิขสิทธิ์ของเจ้าของ<br>
+        ตัวเลขและเมต้าอาจเปลี่ยนตามแพตช์ · การใช้บอทเป็นความเสี่ยงของผู้ใช้เอง
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" type="button" aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

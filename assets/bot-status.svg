@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="botTitle">
+  <title id="botTitle">หุ่นยนต์ตัวน้อยถือแว่นขยายตรวจหน้าจอเกมที่มีเครื่องหมายถูกสีเขียว และเครื่องบินกระดาษที่ค่อยๆ จางหายไป</title>
+  <defs>
+    <linearGradient id="bgBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8EA"/><stop offset="1" stop-color="#FFE6C1"/>
+    </linearGradient>
+    <pattern id="dotsBot" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.2" fill="#E7C495" opacity=".55"/>
+    </pattern>
+    <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2E7DA"/>
+    </linearGradient>
+    <linearGradient id="screenBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#FFF0DA"/>
+    </linearGradient>
+    <linearGradient id="doughBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9C47D"/><stop offset="1" stop-color="#DD8E42"/>
+    </linearGradient>
+    <symbol id="star6" viewBox="0 0 24 24">
+      <path d="M12 0C13.1 8 16 10.9 24 12 16 13.1 13.1 16 12 24 10.9 16 8 13.1 0 12 8 10.9 10.9 8 12 0Z"/>
+    </symbol>
+    <symbol id="coin6" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="#FFD35C" stroke="#D98A1C" stroke-width="3"/>
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="#F1A62D" stroke-width="2.5"/>
+      <path d="M20 11.5l2.4 5.2 5.7.6-4.2 3.8 1.2 5.6L20 24 15 26.7l1.2-5.6-4.2-3.8 5.7-.6z" fill="#F1A62D"/>
+    </symbol>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgBot)"/>
+  <rect width="1200" height="675" fill="url(#dotsBot)"/>
+  <circle cx="110" cy="110" r="90" fill="#FFE2A8" opacity=".55"/>
+  <circle cx="1110" cy="600" r="120" fill="#F7C99A" opacity=".45"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="330" cy="600" rx="190" ry="24" fill="#6B4128" opacity=".16"/>
+  <ellipse cx="860" cy="616" rx="290" ry="26" fill="#6B4128" opacity=".14"/>
+
+  <!-- game screen panel -->
+  <g>
+    <rect x="592" y="118" width="552" height="438" rx="34" fill="#2E211B"/>
+    <rect x="592" y="118" width="552" height="438" rx="34" fill="none" stroke="#4A3126" stroke-width="6"/>
+    <rect x="616" y="142" width="504" height="390" rx="22" fill="url(#screenBot)"/>
+    <!-- window header -->
+    <circle cx="650" cy="174" r="8" fill="#E66F8D"/>
+    <circle cx="676" cy="174" r="8" fill="#F6B443"/>
+    <circle cx="702" cy="174" r="8" fill="#58C79B"/>
+    <rect x="736" y="166" width="180" height="16" rx="8" fill="#EFDCC4"/>
+    <!-- left side: mini cookie running -->
+    <g>
+      <ellipse cx="704" cy="470" rx="64" ry="10" fill="#6B4128" opacity=".18"/>
+      <path d="M690 425 L672 458 M722 425 L742 456" stroke="#8A5527" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="662" cy="462" rx="17" ry="9" fill="#E66F8D" stroke="#B34260" stroke-width="3.5" transform="rotate(-18 662 462)"/>
+      <ellipse cx="750" cy="460" rx="17" ry="9" fill="#E66F8D" stroke="#B34260" stroke-width="3.5" transform="rotate(14 750 460)"/>
+      <circle cx="706" cy="382" r="56" fill="url(#doughBot)" stroke="#8A5527" stroke-width="6"/>
+      <circle cx="682" cy="376" r="9" fill="#3B2416"/><circle cx="726" cy="376" r="9" fill="#3B2416"/>
+      <circle cx="679" cy="373" r="3" fill="#FFFFFF"/><circle cx="723" cy="373" r="3" fill="#FFFFFF"/>
+      <circle cx="666" cy="396" r="8" fill="#F08C9C" opacity=".65"/><circle cx="746" cy="396" r="8" fill="#F08C9C" opacity=".65"/>
+      <path d="M692 396 Q 706 412 720 396" stroke="#4A2A1A" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <circle cx="670" cy="338" r="8" fill="#7B4A24"/><circle cx="736" cy="344" r="7" fill="#7B4A24"/>
+      <rect x="678" y="420" width="58" height="16" rx="8" fill="#E66F8D" stroke="#B34260" stroke-width="3.5"/>
+      <!-- speed lines -->
+      <path d="M636 356 H664 M628 382 H658 M640 408 H664" stroke="#F1A62D" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+      <use href="#coin6" x="632" y="438" width="32" height="32" transform="rotate(-12 648 454)"/>
+    </g>
+    <!-- right side: check rows -->
+    <g>
+      <g transform="translate(790 226)">
+        <rect x="0" y="0" width="292" height="54" rx="16" fill="#FFFFFF" stroke="#E9D7C4" stroke-width="3"/>
+        <circle cx="32" cy="27" r="16" fill="#58C79B"/>
+        <path d="M24 27 L30 33 L41 21" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="15" width="150" height="10" rx="5" fill="#D9C3AA"/>
+        <rect x="62" y="32" width="96" height="9" rx="4.5" fill="#EADBC8"/>
+      </g>
+      <g transform="translate(790 292)">
+        <rect x="0" y="0" width="292" height="54" rx="16" fill="#FFFFFF" stroke="#E9D7C4" stroke-width="3"/>
+        <circle cx="32" cy="27" r="16" fill="#58C79B"/>
+        <path d="M24 27 L30 33 L41 21" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="15" width="170" height="10" rx="5" fill="#D9C3AA"/>
+        <rect x="62" y="32" width="112" height="9" rx="4.5" fill="#EADBC8"/>
+      </g>
+      <g transform="translate(790 358)">
+        <rect x="0" y="0" width="292" height="54" rx="16" fill="#FFFFFF" stroke="#E9D7C4" stroke-width="3"/>
+        <circle cx="32" cy="27" r="16" fill="#58C79B"/>
+        <path d="M24 27 L30 33 L41 21" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="15" width="134" height="10" rx="5" fill="#D9C3AA"/>
+        <rect x="62" y="32" width="86" height="9" rx="4.5" fill="#EADBC8"/>
+      </g>
+      <g transform="translate(790 424)">
+        <rect x="0" y="0" width="292" height="54" rx="16" fill="#FFF3E0" stroke="#E9D7C4" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle cx="32" cy="27" r="16" fill="#F6B443"/>
+        <path d="M32 17 V30 M32 36 V37" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+        <rect x="62" y="15" width="160" height="10" rx="5" fill="#E3CDB2"/>
+        <rect x="62" y="32" width="120" height="9" rx="4.5" fill="#EFE0CC"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- robot -->
+  <g>
+    <!-- legs -->
+    <rect x="246" y="500" width="54" height="80" rx="22" fill="url(#botBody)" stroke="#4A3126" stroke-width="7"/>
+    <rect x="352" y="500" width="54" height="80" rx="22" fill="url(#botBody)" stroke="#4A3126" stroke-width="7"/>
+    <rect x="232" y="560" width="82" height="26" rx="13" fill="#F19A37" stroke="#4A3126" stroke-width="7"/>
+    <rect x="338" y="560" width="82" height="26" rx="13" fill="#F19A37" stroke="#4A3126" stroke-width="7"/>
+    <!-- body -->
+    <rect x="188" y="290" width="276" height="236" rx="62" fill="url(#botBody)" stroke="#4A3126" stroke-width="8"/>
+    <!-- chest badge -->
+    <circle cx="326" cy="456" r="26" fill="#FFE9C4" stroke="#4A3126" stroke-width="6"/>
+    <use href="#star6" x="314" y="444" width="24" height="24" fill="#F6B443"/>
+    <!-- left arm -->
+    <path d="M196 352 C 150 372 132 418 138 462" stroke="#4A3126" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M196 352 C 150 372 132 418 138 462" stroke="#F2E7DA" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <circle cx="140" cy="470" r="24" fill="url(#botBody)" stroke="#4A3126" stroke-width="7"/>
+    <!-- right arm holding magnifier -->
+    <path d="M454 356 C 492 380 506 408 512 430" stroke="#4A3126" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M454 356 C 492 380 506 408 512 430" stroke="#F2E7DA" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <circle cx="514" cy="438" r="23" fill="url(#botBody)" stroke="#4A3126" stroke-width="7"/>
+    <!-- head -->
+    <rect x="210" y="128" width="232" height="176" rx="62" fill="url(#botBody)" stroke="#4A3126" stroke-width="8"/>
+    <!-- antenna -->
+    <path d="M326 128 V92" stroke="#4A3126" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="326" cy="76" r="18" fill="#E66F8D" stroke="#4A3126" stroke-width="7"/>
+    <!-- ear bolts -->
+    <rect x="192" y="196" width="22" height="46" rx="10" fill="#F19A37" stroke="#4A3126" stroke-width="6"/>
+    <rect x="438" y="196" width="22" height="46" rx="10" fill="#F19A37" stroke="#4A3126" stroke-width="6"/>
+    <!-- visor/face -->
+    <rect x="238" y="164" width="176" height="100" rx="40" fill="#2E211B" stroke="#4A3126" stroke-width="6"/>
+    <circle cx="292" cy="210" r="17" fill="#7FE3D2"/>
+    <circle cx="286" cy="204" r="6" fill="#FFFFFF"/>
+    <circle cx="360" cy="210" r="17" fill="#7FE3D2"/>
+    <circle cx="354" cy="204" r="6" fill="#FFFFFF"/>
+    <path d="M304 238 Q 326 252 348 238" stroke="#7FE3D2" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- magnifying glass -->
+  <g>
+    <circle cx="556" cy="400" r="74" fill="#FFFDF6" fill-opacity=".55" stroke="#F19A37" stroke-width="16"/>
+    <circle cx="556" cy="400" r="74" fill="none" stroke="#B96515" stroke-width="4" opacity=".6"/>
+    <path d="M608 452 L664 512" stroke="#8A5527" stroke-width="26" stroke-linecap="round"/>
+    <path d="M608 452 L664 512" stroke="#C98550" stroke-width="12" stroke-linecap="round"/>
+    <use href="#star6" x="532" y="374" width="48" height="48" fill="#F6B443"/>
+    <path d="M524 356 Q 546 336 572 342" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+  </g>
+
+  <!-- floating check chips -->
+  <g>
+    <g transform="translate(70 236) rotate(-6)">
+      <rect width="108" height="58" rx="18" fill="#FFFFFF" stroke="#E3C8A6" stroke-width="4"/>
+      <circle cx="32" cy="29" r="17" fill="#58C79B"/>
+      <path d="M24 29 L30 35 L41 23" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="20" width="36" height="8" rx="4" fill="#D9C3AA"/>
+      <rect x="58" y="33" width="24" height="7" rx="3.5" fill="#EADBC8"/>
+    </g>
+    <g transform="translate(500 60) rotate(5)">
+      <rect width="108" height="58" rx="18" fill="#FFFFFF" stroke="#E3C8A6" stroke-width="4"/>
+      <circle cx="32" cy="29" r="17" fill="#58C79B"/>
+      <path d="M24 29 L30 35 L41 23" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="20" width="36" height="8" rx="4" fill="#D9C3AA"/>
+      <rect x="58" y="33" width="24" height="7" rx="3.5" fill="#EADBC8"/>
+    </g>
+  </g>
+
+  <!-- paper plane fading away (telegram removed) -->
+  <g opacity=".85">
+    <path d="M760 84 Q 850 40 930 70 T 1080 46" stroke="#9CC7E8" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="4 16"/>
+    <g transform="translate(1088 40) rotate(14)">
+      <path d="M-46 0 L46 -24 L14 4 L22 35 L2 12 L-30 22Z" fill="#9CC7E8" stroke="#4E87B5" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-46 0 L46 -24 L2 12Z" fill="#C7E1F6" stroke="#4E87B5" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g fill="#9CC7E8" opacity=".7">
+      <circle cx="1050" cy="108" r="6"/><circle cx="1128" cy="96" r="4.5"/><circle cx="1012" cy="128" r="4"/>
+    </g>
+  </g>
+
+  <!-- decorations -->
+  <use href="#star6" x="96" y="392" width="32" height="32" fill="#F6B443"/>
+  <use href="#star6" x="548" y="196" width="22" height="22" fill="#FFD35C"/>
+  <use href="#star6" x="1150" y="250" width="22" height="22" fill="#FFD35C"/>
+  <use href="#coin6" x="66" y="500" width="50" height="50" transform="rotate(-10 91 525)"/>
+  <use href="#coin6" x="516" y="574" width="42" height="42" transform="rotate(14 537 595)"/>
+  <g fill="#E66F8D" opacity=".75"><circle cx="480" cy="152" r="6"/><circle cx="114" cy="152" r="6"/><circle cx="1146" cy="566" r="6"/></g>
+  <g fill="#58C79B" opacity=".85"><circle cx="598" cy="80" r="6"/><circle cx="158" cy="596" r="5"/><circle cx="1112" cy="154" r="5"/></g>
+</svg>

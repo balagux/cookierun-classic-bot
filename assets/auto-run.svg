@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="autoRunTitle">
+  <title id="autoRunTitle">คุกกี้ตัวน้อยนอนสบายบนพรมวิเศษที่ลอยอัตโนมัติ พร้อมตัวช่วยดึงเหรียญขึ้นจากหลุม</title>
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF2E0"/><stop offset="0.55" stop-color="#FFD9BC"/><stop offset="1" stop-color="#FFC9A6"/>
+    </linearGradient>
+    <linearGradient id="carpet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7B5BD6"/><stop offset="1" stop-color="#5B3FB0"/>
+    </linearGradient>
+    <linearGradient id="ground3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9B171"/><stop offset="1" stop-color="#C98A4E"/>
+    </linearGradient>
+    <linearGradient id="pit3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3126"/><stop offset="1" stop-color="#22140E"/>
+    </linearGradient>
+    <linearGradient id="dough3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9C47D"/><stop offset="1" stop-color="#DD8E42"/>
+    </linearGradient>
+    <radialGradient id="wreathGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFEFB0" stop-opacity=".95"/><stop offset="1" stop-color="#FFEFB0" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="star3" viewBox="0 0 24 24">
+      <path d="M12 0C13.1 8 16 10.9 24 12 16 13.1 13.1 16 12 24 10.9 16 8 13.1 0 12 8 10.9 10.9 8 12 0Z"/>
+    </symbol>
+    <symbol id="coin3" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="#FFD35C" stroke="#D98A1C" stroke-width="3"/>
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="#F1A62D" stroke-width="2.5"/>
+      <path d="M20 11.5l2.4 5.2 5.7.6-4.2 3.8 1.2 5.6L20 24 15 26.7l1.2-5.6-4.2-3.8 5.7-.6z" fill="#F1A62D"/>
+    </symbol>
+  </defs>
+
+  <rect width="800" height="600" rx="30" fill="url(#sky3)"/>
+  <circle cx="640" cy="170" r="70" fill="#FFD9A0" opacity=".8"/>
+  <circle cx="640" cy="170" r="46" fill="#FFE8C2" opacity=".85"/>
+
+  <g fill="#FFFBF3" opacity=".85">
+    <circle cx="482" cy="118" r="20"/><circle cx="508" cy="108" r="26"/><circle cx="538" cy="120" r="19"/><rect x="466" y="118" width="90" height="20" rx="10"/>
+    <circle cx="100" cy="330" r="16"/><circle cx="122" cy="322" r="21"/><circle cx="146" cy="332" r="15"/><rect x="88" y="330" width="72" height="16" rx="8"/>
+  </g>
+
+  <!-- floating wreath emblem -->
+  <circle cx="140" cy="128" r="86" fill="url(#wreathGlow)"/>
+  <g transform="translate(140 128)">
+    <circle r="38" fill="none" stroke="#D98A1C" stroke-width="9"/>
+    <g fill="#F6B443" stroke="#C67B12" stroke-width="3">
+      <ellipse cx="0" cy="-50" rx="11" ry="19"/>
+      <ellipse cx="34" cy="-38" rx="11" ry="19" transform="rotate(52 34 -38)"/>
+      <ellipse cx="48" cy="-4" rx="11" ry="19" transform="rotate(96 48 -4)"/>
+      <ellipse cx="-34" cy="-38" rx="11" ry="19" transform="rotate(-52 -34 -38)"/>
+      <ellipse cx="-48" cy="-4" rx="11" ry="19" transform="rotate(-96 -48 -4)"/>
+    </g>
+    <circle cx="0" cy="42" r="9" fill="#E66F8D" stroke="#B34260" stroke-width="3"/>
+  </g>
+
+  <!-- magic carpet -->
+  <g transform="rotate(-5 380 250)">
+    <rect x="190" y="262" width="392" height="24" rx="12" fill="#49328F"/>
+    <rect x="182" y="190" width="408" height="86" rx="26" fill="url(#carpet)" stroke="#3A2775" stroke-width="6"/>
+    <rect x="198" y="204" width="376" height="58" rx="18" fill="none" stroke="#F6C453" stroke-width="6"/>
+    <path d="M230 204 l14 14 -14 14 14 14 -14 14 M270 204 l14 14 -14 14 14 14 -14 14 M310 204 l14 14 -14 14 14 14 -14 14" stroke="#F6C453" stroke-width="4" fill="none" opacity=".85"/>
+    <!-- tassels -->
+    <g stroke="#F6C453" stroke-width="6" stroke-linecap="round">
+      <path d="M186 206 L164 196"/><path d="M186 230 L160 230"/><path d="M186 256 L164 266"/>
+      <path d="M586 206 L608 196"/><path d="M586 230 L612 230"/><path d="M586 256 L608 266"/>
+    </g>
+    <circle cx="160" cy="196" r="7" fill="#E66F8D"/><circle cx="156" cy="230" r="7" fill="#E66F8D"/><circle cx="160" cy="266" r="7" fill="#E66F8D"/>
+    <circle cx="612" cy="196" r="7" fill="#E66F8D"/><circle cx="616" cy="230" r="7" fill="#E66F8D"/><circle cx="612" cy="266" r="7" fill="#E66F8D"/>
+  </g>
+
+  <!-- cookie relaxing on carpet -->
+  <g>
+    <path d="M300 238 Q 322 228 340 236" stroke="#8A5527" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <circle cx="404" cy="238" r="58" fill="url(#dough3)" stroke="#8A5527" stroke-width="6.5"/>
+    <ellipse cx="404" cy="244" rx="42" ry="36" fill="#FFE6BC" opacity=".33"/>
+    <circle cx="368" cy="204" r="8" fill="#7B4A24"/>
+    <circle cx="434" cy="212" r="8" fill="#7B4A24"/>
+    <circle cx="362" cy="252" r="7" fill="#7B4A24"/>
+    <!-- closed happy eyes -->
+    <path d="M376 238 Q 386 248 396 238" stroke="#3B2416" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M414 238 Q 424 248 434 238" stroke="#3B2416" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="366" cy="256" r="9" fill="#F08C9C" opacity=".65"/>
+    <circle cx="442" cy="256" r="9" fill="#F08C9C" opacity=".65"/>
+    <path d="M392 256 Q 405 272 418 256" stroke="#4A2A1A" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="356" y="282" width="98" height="20" rx="10" fill="#E66F8D" stroke="#B34260" stroke-width="4"/>
+    <path d="M452 288 C 482 286 498 270 506 250 L 484 252 C 476 268 466 274 450 276Z" fill="#E66F8D" stroke="#B34260" stroke-width="4" stroke-linejoin="round"/>
+    <!-- tiny relaxed feet -->
+    <ellipse cx="332" cy="286" rx="16" ry="9" fill="#E66F8D" stroke="#B34260" stroke-width="3.5" transform="rotate(-16 332 286)"/>
+    <ellipse cx="476" cy="292" rx="16" ry="9" fill="#E66F8D" stroke="#B34260" stroke-width="3.5" transform="rotate(14 476 292)"/>
+  </g>
+
+  <!-- backpack beside cookie -->
+  <g transform="rotate(6 530 226)">
+    <rect x="502" y="196" width="58" height="66" rx="16" fill="#58A9D6" stroke="#2C6388" stroke-width="5"/>
+    <rect x="512" y="232" width="38" height="22" rx="8" fill="#FFD35C" stroke="#B26A10" stroke-width="3.5"/>
+    <path d="M514 200 Q 531 182 548 200" stroke="#2C6388" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- ground with pit -->
+  <path d="M0 500 Q 150 470 300 496 T 800 492 L 800 600 L 0 600Z" fill="url(#ground3)"/>
+  <path d="M0 500 Q 150 470 300 496" stroke="#F6D3A1" stroke-width="8" fill="none" opacity=".7"/>
+  <path d="M470 500 C 470 468 640 468 640 500 L 626 560 C 610 590 500 590 484 560Z" fill="url(#pit3)"/>
+  <path d="M470 500 C 470 468 640 468 640 500" fill="none" stroke="#8A5527" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- little helper spirit pulling coins with rope -->
+  <g>
+    <path d="M548 346 L548 470" stroke="#B67C3D" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <circle cx="548" cy="300" r="30" fill="#E6F7F1" stroke="#3C8F76" stroke-width="5"/>
+    <path d="M536 296 Q 542 290 548 296 M554 296 Q 560 290 566 296" stroke="#2A5A4B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M540 310 Q 548 318 556 310" stroke="#2A5A4B" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M520 292 L502 284 M524 310 L506 312" stroke="#3C8F76" stroke-width="5" stroke-linecap="round"/>
+    <path d="M548 332 C 536 330 530 336 528 344" stroke="#B67C3D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- rope with magnet pulling a big coin -->
+    <path d="M548 468 L548 486" stroke="#8A5527" stroke-width="6" stroke-linecap="round"/>
+    <path d="M528 500 C 528 478 568 478 568 500" stroke="#E66F8D" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <rect x="521" y="498" width="14" height="14" rx="4" fill="#FFF1DC" stroke="#4A3126" stroke-width="3"/>
+    <rect x="561" y="498" width="14" height="14" rx="4" fill="#FFF1DC" stroke="#4A3126" stroke-width="3"/>
+    <use href="#coin3" x="528" y="524" width="42" height="42"/>
+    <!-- upward motion arrows -->
+    <g stroke="#FFE08A" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M590 452 V420 M580 432 L590 420 L600 432"/>
+      <path d="M512 440 V414 M503 424 L512 414 L521 424"/>
+    </g>
+  </g>
+
+  <!-- rising coins from the pit -->
+  <use href="#coin3" x="506" y="404" width="30" height="30" transform="rotate(-12 521 419)"/>
+  <use href="#coin3" x="584" y="392" width="34" height="34" transform="rotate(16 601 409)"/>
+  <use href="#coin3" x="552" y="366" width="28" height="28"/>
+
+  <!-- sparkles -->
+  <use href="#star3" x="250" y="110" width="26" height="26" fill="#F6B443"/>
+  <use href="#star3" x="660" y="300" width="24" height="24" fill="#FFD35C"/>
+  <use href="#star3" x="700" y="420" width="20" height="20" fill="#FFF1BE"/>
+  <use href="#coin3" x="100" y="408" width="36" height="36" transform="rotate(-10 118 426)"/>
+  <use href="#coin3" x="690" y="462" width="40" height="40" transform="rotate(12 710 482)"/>
+  <g fill="#E66F8D" opacity=".7"><circle cx="300" cy="80" r="6"/><circle cx="720" cy="240" r="5"/></g>
+  <g fill="#58C79B" opacity=".8"><circle cx="450" cy="90" r="6"/><circle cx="230" cy="358" r="6"/></g>
+</svg>
