@@ -48,6 +48,7 @@ def build_parser():
     mode.add_argument("--run-bot", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--send-hearts", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--mailbox-hearts", action="store_true", help=argparse.SUPPRESS)
+    mode.add_argument("--reroll", action="store_true", help="reroll accounts until the target pet and treasures are obtained")
     mode.add_argument("--check-connection", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--check-ready", action="store_true", help=argparse.SUPPRESS)
     mode.add_argument("--check-ocr-runtime", action="store_true", help=argparse.SUPPRESS)
@@ -60,6 +61,7 @@ def build_parser():
     parser.add_argument("--boost-index", type=int, choices=range(0, len(BOOST_CHOICES) + 1), default=0)
     parser.add_argument("--keep-relic-parts", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--no-humanize", action="store_true", help="disable human-like timing and breaks")
+    parser.add_argument("--reroll-max-cycles", type=int, default=0, help=argparse.SUPPRESS)
     parser.add_argument("--max-runs", type=int, default=0, help=argparse.SUPPRESS)
     return parser
 
@@ -175,6 +177,20 @@ def main(argv=None):
             return 0
         except Exception as exc:
             print(f"❌ Mailbox hearts stopped safely: {exc}")
+            return 1
+
+    if args.reroll:
+        try:
+            from reroll import run_reroll
+
+            success = run_reroll(
+                device_ip=args.device_ip,
+                device_port=args.device_port,
+                max_cycles=max(0, args.reroll_max_cycles),
+            )
+            return 0 if success else 2
+        except Exception as exc:
+            print(f"❌ Reroll stopped safely: {exc}")
             return 1
 
     if args.console:

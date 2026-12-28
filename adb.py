@@ -133,6 +133,34 @@ def device_tap(ip: str, port: int, x: int, y: int):
         raise RuntimeError(f"ADB tap failed: {error}")
 
 
+def device_input_text(ip: str, port: int, text: str):
+    """Type ASCII text into the focused Android field."""
+    target = _resolve_device_target(ip, port)
+    result = adb_run(
+        [ADB_EXECUTABLE, "-s", target, "shell", "input", "text", str(text).replace(" ", "%s")],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if result.returncode != 0:
+        error = (result.stderr or result.stdout or "unknown ADB error").strip()
+        raise RuntimeError(f"ADB text input failed: {error}")
+
+
+def device_keyevent(ip: str, port: int, keycode):
+    """Send an Android key event (e.g. 66 = ENTER, 4 = BACK)."""
+    target = _resolve_device_target(ip, port)
+    result = adb_run(
+        [ADB_EXECUTABLE, "-s", target, "shell", "input", "keyevent", str(keycode)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if result.returncode != 0:
+        error = (result.stderr or result.stdout or "unknown ADB error").strip()
+        raise RuntimeError(f"ADB keyevent failed: {error}")
+
+
 def safe_device_tap(ip: str, port: int, x: int, y: int):
     target = _resolve_device_target(ip, port)
     if humanize.is_enabled():

@@ -317,6 +317,12 @@ class CookieRunBotGUI:
             command=self._send_hearts,
         )
         self.send_hearts_button.pack(fill="x", pady=(0, 12))
+        self.reroll_button = ttk.Button(
+            run_panel,
+            text="🎲   รีโรลไอดี",
+            command=self._start_reroll,
+        )
+        self.reroll_button.pack(fill="x", pady=(0, 12))
         repeat_row = tk.Frame(run_panel, bg="#20233b")
         repeat_row.pack(fill="x")
         tk.Label(
@@ -649,6 +655,27 @@ class CookieRunBotGUI:
         )
         self._launch_process(command, "mailbox")
 
+    def _start_reroll(self):
+        """Run the delete -> relogin -> harvest reroll loop as a worker."""
+        if self.process is not None and self.process.poll() is None:
+            return
+        try:
+            command = self._base_command("--reroll")
+        except ValueError as exc:
+            messagebox.showerror("ข้อมูลไม่ถูกต้อง", str(exc), parent=self.root)
+            return
+
+        self._heart_sent_count = None
+        self._append_log(
+            "\nเริ่มโหมดรีโรล: บอทจะลบไอดี/ล็อกอิน Google ใหม่/สุ่มเพ็ท-สมบัติเอง "
+            "จนกว่าจะได้ครบ (ต้องมีบัญชี Google ค้างในอีมูเลเตอร์) — กด STOP เพื่อหยุด\n"
+        )
+        self._launch_process(command, "reroll")
+
+    @staticmethod
+    def _is_reroll_mode(mode):
+        return mode == "reroll"
+
     @staticmethod
     def _hearts_activity(mode):
         """Human-readable activity name for the hearts/mailbox worker modes."""
@@ -705,7 +732,11 @@ class CookieRunBotGUI:
                 env=env,
             )
         except OSError as exc:
-            activity = self._hearts_activity(mode) if self._is_hearts_mode(mode) else "บอท"
+            activity = (
+                self._hearts_activity(mode)
+                if self._is_hearts_mode(mode)
+                else ("รีโรล" if self._is_reroll_mode(mode) else "บอท")
+            )
             self._append_log(f"เริ่ม{activity}ไม่สำเร็จ: {exc}\n")
             self._set_status("เริ่มไม่สำเร็จ", "error")
             return
@@ -713,6 +744,8 @@ class CookieRunBotGUI:
         if self._is_hearts_mode(mode):
             activity = self._hearts_activity(mode)
             self._append_log(f"──────── เริ่ม{activity} ────────\n")
+        elif self._is_reroll_mode(mode):
+            self._append_log("\n──────── เริ่มโหมดรีโรล ────────\n")
         else:
             self._append_log("\n──────── เริ่มการทำงาน ────────\n")
         self.process_mode = mode
@@ -722,6 +755,8 @@ class CookieRunBotGUI:
         self._set_running_controls(True)
         if self._is_hearts_mode(mode):
             self._set_status(f"กำลัง{self._hearts_activity(mode)}...", "running")
+        elif self._is_reroll_mode(mode):
+            self._set_status("กำลังรีโรล...", "running")
         else:
             self._set_status("บอทกำลังทำงาน", "running")
         if worker_log is not None:
@@ -776,7 +811,11 @@ class CookieRunBotGUI:
         self.stop_requested = True
         self._set_status("กำลังหยุด...", "testing")
         self.stop_button.configure(state="disabled")
-        activity = self._hearts_activity(self.process_mode) if self._is_hearts_mode(self.process_mode) else "บอท"
+        activity = (
+            self._hearts_activity(self.process_mode)
+            if self._is_hearts_mode(self.process_mode)
+            else ("รีโรล" if self._is_reroll_mode(self.process_mode) else "บอท")
+        )
         self._append_log(f"กำลังส่งคำสั่งหยุด{activity}...\n")
         threading.Thread(target=self._terminate_process, args=(process,), daemon=True).start()
 
@@ -897,6 +936,19 @@ class CookieRunBotGUI:
                         mailbox_match = re.search(r"\[MAILBOX_HEARTS\]\s+processed=(\d+)", payload)
                         if mailbox_match:
                             self._heart_sent_count = int(mailbox_match.group(1))
+                    elif self._is_reroll_mode(self.process_mode):
+                        if "=== cycle" in payload:
+                            self._set_game_stage("กำลังรีโรลไอดีใหม่")
+                        elif "TARGET PET FOUND" in payload:
+                            self._set_game_stage("ได้เพ็ทหลักแล้ว → กำลังสุ่มสมบัติ")
+                        elif "ALL TARGETS OBTAINED" in payload or "[REROLL_SUCCESS]" in payload:
+                            self._set_game_stage("รีโรลสำเร็จ — ได้ครบตามเป้า")
+                        elif "login failed popup" in payload:
+                            self._set_game_stage("ล็อกอินไม่ผ่าน — รอสักครู่แล้วลองใหม่")
+                        elif "deleting account" in payload:
+                            self._set_game_stage("ไม่ผ่านเกณฑ์ → กำลังลบไอดี")
+                        elif "TARGET TREASURE FOUND" in payload:
+                            self._set_game_stage("ได้สมบัติเป้าหมายแล้ว")
                 elif event == "bot_exit":
                     process, return_code = payload
                     if process is self.process:
@@ -907,26 +959,45 @@ class CookieRunBotGUI:
                         self.process_mode = None
                         self._set_running_controls(False)
                         if self.stop_requested:
-                            status = f"หยุด{self._hearts_activity(finished_mode)}แล้ว" if hearts_mode else "หยุดแล้ว"
+                            if hearts_mode:
+                                status = f"หยุด{self._hearts_activity(finished_mode)}แล้ว"
+                                activity = f"หยุด{self._hearts_activity(finished_mode)}แล้ว"
+                            elif self._is_reroll_mode(finished_mode):
+                                status = "หยุดรีโรลแล้ว"
+                                activity = "รีโรลหยุดทำงานแล้ว"
+                            else:
+                                status = "หยุดแล้ว"
+                                activity = "บอทหยุดทำงานแล้ว"
                             self._set_status(status, "idle")
                             if finished_mode == "bot":
                                 self._set_game_stage("หยุดโดยผู้ใช้")
                             duration_note = f" • ใช้เวลา {elapsed_text}" if elapsed_text else ""
-                            activity = f"หยุด{self._hearts_activity(finished_mode)}แล้ว" if hearts_mode else "บอทหยุดทำงานแล้ว"
                             self._append_log(f"──────── {activity}{duration_note} ────────\n")
                         elif return_code == 0:
-                            if hearts_mode and self._heart_sent_count is not None:
+                            if self._is_reroll_mode(finished_mode):
+                                status = "รีโรลสำเร็จ — ได้ไอดีตามเป้า"
+                                status_style = "success"
+                                activity = "รีโรลเสร็จแล้ว: พบไอดีตามเป้าหมาย"
+                                self._set_game_stage("รีโรลสำเร็จ")
+                            elif hearts_mode and self._heart_sent_count is not None:
                                 status = self._hearts_status(finished_mode, self._heart_sent_count)
+                                status_style = "success"
+                                activity = f"{self._hearts_activity(finished_mode)}เสร็จแล้ว"
+                            elif hearts_mode:
+                                status = self._hearts_status(finished_mode)
+                                status_style = "success"
+                                activity = f"{self._hearts_activity(finished_mode)}เสร็จแล้ว"
                             else:
-                                status = self._hearts_status(finished_mode) if hearts_mode else "หยุดแล้ว"
-                            self._set_status(status, "success" if hearts_mode else "idle")
+                                status = "หยุดแล้ว"
+                                status_style = "idle"
+                                activity = "บอทหยุดทำงานแล้ว"
+                            self._set_status(status, status_style)
                             if finished_mode == "bot":
                                 self._set_game_stage("จบตามจำนวนรอบ")
                             duration_note = f" • ใช้เวลา {elapsed_text}" if elapsed_text else ""
-                            activity = f"{self._hearts_activity(finished_mode)}เสร็จแล้ว" if hearts_mode else "บอทหยุดทำงานแล้ว"
                             self._append_log(f"──────── {activity}{duration_note} ────────\n")
                         else:
-                            status = "ส่งหัวใจไม่สำเร็จ" if finished_mode == "hearts" else ("รับหัวใจไม่สำเร็จ" if finished_mode == "mailbox" else "บอทหยุดด้วยข้อผิดพลาด")
+                            status = "ส่งหัวใจไม่สำเร็จ" if finished_mode == "hearts" else ("รับหัวใจไม่สำเร็จ" if finished_mode == "mailbox" else ("รีโรลหยุดด้วยข้อผิดพลาด" if self._is_reroll_mode(finished_mode) else "บอทหยุดด้วยข้อผิดพลาด"))
                             self._set_status(status, "error")
                             if finished_mode == "bot":
                                 self._set_game_stage("หยุดด้วยข้อผิดพลาด — ดู Live Activity")
@@ -977,6 +1048,9 @@ class CookieRunBotGUI:
         mailbox_button = getattr(self, "mailbox_hearts_button", None)
         if mailbox_button is not None:
             mailbox_button.configure(state="disabled" if running else "normal")
+        reroll_button = getattr(self, "reroll_button", None)
+        if reroll_button is not None:
+            reroll_button.configure(state="disabled" if running else "normal")
         self.stop_button.configure(state="normal" if running else "disabled")
         self.test_button.configure(state="disabled" if running else "normal")
         state = "disabled" if running else "normal"
@@ -989,6 +1063,9 @@ class CookieRunBotGUI:
         state = "disabled" if checking else "normal"
         self.start_button.configure(state=state)
         self.send_hearts_button.configure(state=state)
+        reroll_button = getattr(self, "reroll_button", None)
+        if reroll_button is not None:
+            reroll_button.configure(state=state)
         self.test_button.configure(state=state)
         self.stop_button.configure(state="disabled")
         self.ip_entry.configure(state=state)
@@ -1345,7 +1422,7 @@ class CookieRunBotGUI:
         running_activity = (
             f"การ{self._hearts_activity(self.process_mode)}"
             if self._is_hearts_mode(self.process_mode)
-            else "บอท"
+            else ("การรีโรล" if self._is_reroll_mode(self.process_mode) else "บอท")
         )
         if running and not messagebox.askyesno(
             "ปิดโปรแกรม",

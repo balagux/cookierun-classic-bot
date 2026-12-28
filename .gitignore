@@ -176,6 +176,7 @@ pyrightconfig.json
 # End of https://www.toptal.com/developers/gitignore/api/python
 
 debug_screens/
+reroll_results/
 recordings/
 gui_settings.json
 installer/*.exe

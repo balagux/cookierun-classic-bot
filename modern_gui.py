@@ -671,7 +671,8 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
         shell = ctk.CTkFrame(parent, height=164, corner_radius=18, fg_color=shadow)
         shell.grid(
             row=1, column=column, sticky="nsew",
-            padx=(12, 5) if column == 0 else (5, 12), pady=(0, 13),
+            padx=(12, 5) if column == 0 else ((5, 12) if column == 2 else (5, 5)),
+            pady=(0, 13),
         )
         shell.grid_propagate(False)
         card = ctk.CTkFrame(
@@ -962,9 +963,9 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
         # High-frequency actions use full game-menu cards with icon medallions.
         quick_actions = ctk.CTkFrame(body, corner_radius=18, fg_color="#FFF0D8", border_width=1, border_color="#F0D2A9")
         quick_actions.grid(row=1, column=0, sticky="ew", pady=(0, 10))
-        quick_actions.grid_columnconfigure((0, 1), weight=1, uniform="quick_action")
+        quick_actions.grid_columnconfigure((0, 1, 2), weight=1, uniform="quick_action")
         ctk.CTkLabel(quick_actions, text="QUICK ACTIONS", text_color="#9C6B35", font=self._font(9, "bold"), anchor="w").grid(
-            row=0, column=0, columnspan=2, sticky="ew", padx=14, pady=(10, 6)
+            row=0, column=0, columnspan=3, sticky="ew", padx=14, pady=(10, 6)
         )
         self.send_hearts_button = self._game_action_card(
             quick_actions, 0, "ส่งหัวใจ", "Friends leaderboard", "heart_big",
@@ -973,6 +974,10 @@ class ModernCookieRunBotGUI(CookieRunBotGUI):
         self.mailbox_hearts_button = self._game_action_card(
             quick_actions, 1, "Mailbox", "รับ / ส่งหัวใจ", "mail_big",
             BERRY, "#A74963", self._send_mailbox_hearts, "OPEN MAILBOX", "mail"
+        )
+        self.reroll_button = self._game_action_card(
+            quick_actions, 2, "รีโรล", "ลบไอดี + สุ่มใหม่", "boost",
+            SKY, "#2E6E9E", self._start_reroll, "REROLL", "blue"
         )
 
         settings_row = ctk.CTkFrame(body, fg_color="transparent")
