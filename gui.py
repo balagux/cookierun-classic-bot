@@ -78,10 +78,6 @@ class CookieRunBotGUI:
         self.box_unknown_detail_var = tk.StringVar(value="ยังไม่พบกล่องในรอบนี้")
         self._session_completed_runs = 0
         self._box_stats_counts = self._empty_box_stats()
-        self.telegram_token_var = tk.StringVar(value="")
-        self.telegram_chat_var = tk.StringVar(value="")
-        self._telegram_test_finished = True
-        self._telegram_test_running = False
 
         self._create_app_icon()
         self._configure_styles()
@@ -957,18 +953,6 @@ class CookieRunBotGUI:
                         self._save_settings()
                     else:
                         self._set_status("เชื่อมต่อไม่สำเร็จ", "error")
-                elif event == "telegram_test":
-                    ok = bool(payload)
-                    self.telegram_test_finished = True
-                    test_button = getattr(self, "telegram_test_button", None)
-                    if test_button is not None:
-                        test_button.configure(state="normal")
-                    if ok:
-                        self._set_status("ส่งข้อความทดสอบสำเร็จ", "success")
-                        self._append_log("✅ ส่งข้อความทดสอบ Telegram สำเร็จ\n")
-                    else:
-                        self._set_status("ส่งข้อความทดสอบไม่สำเร็จ", "error")
-                        self._append_log("❌ ส่งข้อความทดสอบ Telegram ไม่สำเร็จ (ตรวจ Token/Chat ID)\n")
         except queue.Empty:
             pass
         if self.process_mode == "bot":
@@ -1315,16 +1299,6 @@ class CookieRunBotGUI:
             self.boost_combo.current(max(0, min(boost_index, len(BOOST_CHOICES) - 1)))
         except (OSError, ValueError, json.JSONDecodeError) as exc:
             self._append_log(f"อ่านค่าที่บันทึกไว้ไม่ได้: {exc}\n")
-
-        # Load Telegram credentials from the git-ignored notifier settings file
-        # (separate from gui_settings.json so tokens stay out of source control).
-        try:
-            import notifier as notifier_mod
-            token, chat_id = notifier_mod.get_settings()
-            self.telegram_token_var.set(token)
-            self.telegram_chat_var.set(chat_id)
-        except Exception:
-            pass
 
     def _save_settings(self):
         settings = {
