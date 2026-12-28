@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="rerollTitle">
+  <title id="rerollTitle">หีบสมบัติเปิดเปล่งแสงพร้อมช่อชัยชนะ กระเป๋าเหรียญ โซดา และเป้การเรียน</title>
+  <defs>
+    <radialGradient id="bgReroll" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#FFF8E6"/><stop offset="0.6" stop-color="#FFE7BE"/><stop offset="1" stop-color="#F9CF94"/>
+    </radialGradient>
+    <radialGradient id="glowReroll" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF3B8" stop-opacity=".95"/><stop offset="0.6" stop-color="#FFE08A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chestR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B27343"/><stop offset="1" stop-color="#7A4826"/>
+    </linearGradient>
+    <linearGradient id="goldR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE596"/><stop offset="1" stop-color="#EFA326"/>
+    </linearGradient>
+    <linearGradient id="wreathR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#E0901C"/>
+    </linearGradient>
+    <symbol id="star5" viewBox="0 0 24 24">
+      <path d="M12 0C13.1 8 16 10.9 24 12 16 13.1 13.1 16 12 24 10.9 16 8 13.1 0 12 8 10.9 10.9 8 12 0Z"/>
+    </symbol>
+    <symbol id="coin5" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="#FFD35C" stroke="#D98A1C" stroke-width="3"/>
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="#F1A62D" stroke-width="2.5"/>
+      <path d="M20 11.5l2.4 5.2 5.7.6-4.2 3.8 1.2 5.6L20 24 15 26.7l1.2-5.6-4.2-3.8 5.7-.6z" fill="#F1A62D"/>
+    </symbol>
+  </defs>
+
+  <rect width="800" height="600" rx="30" fill="url(#bgReroll)"/>
+
+  <!-- rays -->
+  <g opacity=".22" fill="#FFD45C">
+    <path d="M400 300 L330 0 L400 0Z"/><path d="M400 300 L520 0 L590 0Z"/>
+    <path d="M400 300 L760 90 L800 170Z"/><path d="M400 300 L800 330 L800 420Z"/>
+    <path d="M400 300 L250 0 L180 0Z"/><path d="M400 300 L40 90 L0 170Z"/>
+    <path d="M400 300 L0 330 L0 420Z"/>
+  </g>
+  <circle cx="400" cy="285" r="245" fill="url(#glowReroll)"/>
+
+  <!-- floating bag (top-right) -->
+  <g transform="translate(628 150) rotate(8)">
+    <rect x="-36" y="-42" width="72" height="80" rx="18" fill="#58A9D6" stroke="#2C6388" stroke-width="5.5"/>
+    <rect x="-24" y="-2" width="48" height="28" rx="9" fill="#FFD35C" stroke="#B26A10" stroke-width="4"/>
+    <path d="M-22 -42 Q 0 -66 22 -42" stroke="#2C6388" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="12" r="6" fill="#E66F8D"/>
+  </g>
+
+  <!-- floating coin purse (left) -->
+  <g transform="translate(160 292) rotate(-10)">
+    <path d="M-40 -22 C -58 -6 -56 26 -36 40 C -18 52 22 52 38 40 C 58 26 58 -6 40 -22Z" fill="#B06F3E" stroke="#5A341B" stroke-width="6"/>
+    <path d="M-44 -22 Q 0 -46 44 -22 Q 0 -10 -44 -22Z" fill="#C98550" stroke="#5A341B" stroke-width="5.5"/>
+    <circle cx="0" cy="16" r="15" fill="url(#goldR)" stroke="#B26A10" stroke-width="5"/>
+    <circle cx="0" cy="16" r="5" fill="#6E421F"/>
+    <use href="#coin5" x="-14" y="-66" width="34" height="34" transform="rotate(14 3 -49)"/>
+  </g>
+
+  <!-- floating soda bottle (right) -->
+  <g transform="translate(650 306) rotate(10)">
+    <rect x="-26" y="-56" width="52" height="110" rx="18" fill="#8BD9DE" stroke="#2F8AA0" stroke-width="6"/>
+    <rect x="-17" y="-74" width="34" height="22" rx="8" fill="#FFF1D6" stroke="#2F8AA0" stroke-width="5"/>
+    <rect x="-26" y="-8" width="52" height="26" fill="#FFD35C" stroke="#2F8AA0" stroke-width="4"/>
+    <circle cx="-8" cy="-34" r="6" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="10" cy="34" r="4.5" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="8" cy="48" r="3" fill="#FFFFFF" opacity=".8"/>
+  </g>
+
+  <!-- open chest -->
+  <g>
+    <ellipse cx="400" cy="540" rx="190" ry="22" fill="#6B4128" opacity=".22"/>
+    <!-- lid -->
+    <g transform="rotate(-26 400 380)">
+      <rect x="272" y="300" width="256" height="80" rx="28" fill="#8F5932" stroke="#5A341B" stroke-width="7"/>
+      <rect x="272" y="352" width="256" height="18" rx="9" fill="url(#goldR)"/>
+      <rect x="292" y="300" width="22" height="80" fill="url(#goldR)"/>
+      <rect x="486" y="300" width="22" height="80" fill="url(#goldR)"/>
+    </g>
+    <!-- glow inside -->
+    <path d="M286 380 Q 400 330 514 380 L 514 420 L 286 420Z" fill="#FFF0A6"/>
+    <ellipse cx="400" cy="392" rx="70" ry="20" fill="#FFFBE0" opacity=".9"/>
+    <!-- base -->
+    <rect x="262" y="394" width="276" height="136" rx="22" fill="url(#chestR)" stroke="#5A341B" stroke-width="7"/>
+    <rect x="262" y="424" width="276" height="16" fill="url(#goldR)"/>
+    <rect x="292" y="394" width="22" height="136" fill="url(#goldR)"/>
+    <rect x="486" y="394" width="22" height="136" fill="url(#goldR)"/>
+    <circle cx="400" cy="462" r="20" fill="url(#goldR)" stroke="#B26A10" stroke-width="5"/>
+    <circle cx="400" cy="462" r="7" fill="#7A4826"/>
+    <!-- coins inside -->
+    <use href="#coin5" x="308" y="366" width="44" height="44" transform="rotate(-10 330 388)"/>
+    <use href="#coin5" x="446" y="364" width="44" height="44" transform="rotate(12 468 386)"/>
+    <use href="#coin5" x="372" y="350" width="50" height="50"/>
+  </g>
+
+  <!-- big golden laurel wreath floating above chest -->
+  <g transform="translate(400 208)">
+    <circle r="82" fill="#FFF4C2" opacity=".35"/>
+    <circle r="66" fill="none" stroke="url(#wreathR)" stroke-width="14"/>
+    <g fill="url(#wreathR)" stroke="#B26A10" stroke-width="4">
+      <ellipse cx="0" cy="-86" rx="18" ry="30" transform="rotate(6)"/>
+      <ellipse cx="52" cy="-70" rx="18" ry="30" transform="rotate(48 52 -70)"/>
+      <ellipse cx="82" cy="-20" rx="18" ry="30" transform="rotate(88 82 -20)"/>
+      <ellipse cx="76" cy="40" rx="18" ry="30" transform="rotate(126 76 40)"/>
+      <ellipse cx="-52" cy="-70" rx="18" ry="30" transform="rotate(-48 -52 -70)"/>
+      <ellipse cx="-82" cy="-20" rx="18" ry="30" transform="rotate(-88 -82 -20)"/>
+      <ellipse cx="-76" cy="40" rx="18" ry="30" transform="rotate(-126 -76 40)"/>
+    </g>
+    <!-- ribbon -->
+    <path d="M-16 70 L-40 110 L-14 102 L-4 124 L6 82Z" fill="#E66F8D" stroke="#B34260" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M16 70 L40 110 L14 102 L4 124 L-6 82Z" fill="#E66F8D" stroke="#B34260" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="0" cy="76" r="13" fill="url(#goldR)" stroke="#B26A10" stroke-width="4"/>
+    <!-- feather accent -->
+    <path d="M52 -62 C 86 -104 124 -98 136 -76 C 112 -64 96 -44 82 -30Z" fill="#FFF6E4" stroke="#D9A760" stroke-width="4"/>
+  </g>
+
+  <!-- spilled coins -->
+  <use href="#coin5" x="236" y="498" width="48" height="48" transform="rotate(-14 260 522)"/>
+  <use href="#coin5" x="292" y="520" width="38" height="38" transform="rotate(10 311 539)"/>
+  <use href="#coin5" x="470" y="518" width="44" height="44" transform="rotate(16 492 540)"/>
+  <use href="#coin5" x="540" y="492" width="42" height="42" transform="rotate(-8 561 513)"/>
+  <use href="#coin5" x="524" y="528" width="34" height="34"/>
+
+  <!-- sparkles -->
+  <use href="#star5" x="250" y="120" width="30" height="30" fill="#F6B443"/>
+  <use href="#star5" x="540" y="90" width="24" height="24" fill="#FFD35C"/>
+  <use href="#star5" x="720" y="220" width="22" height="22" fill="#FFD35C"/>
+  <use href="#star5" x="70" y="180" width="24" height="24" fill="#FFD35C"/>
+  <use href="#star5" x="330" y="72" width="18" height="18" fill="#FFF6D6"/>
+  <use href="#star5" x="480" y="130" width="16" height="16" fill="#FFF6D6"/>
+  <g fill="#E66F8D" opacity=".75"><circle cx="212" cy="168" r="6"/><circle cx="700" cy="420" r="6"/><circle cx="92" cy="420" r="5"/></g>
+  <g fill="#58C79B" opacity=".85"><circle cx="590" cy="60" r="6"/><circle cx="250" cy="380" r="5"/></g>
+</svg>
