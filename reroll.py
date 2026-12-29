@@ -794,6 +794,10 @@ class RerollBot:
 def run_reroll(device_ip="127.0.0.1", device_port=5556, **kwargs):
     bot = RerollBot(device_ip=device_ip, device_port=device_port, **kwargs)
     try:
+        adb.device_connect(bot.ip, bot.port)
+    except Exception as exc:
+        log(f"warning: adb connect failed: {exc}")
+    try:
         success = bot.run()
     except KeyboardInterrupt:
         log("stopped by user")
