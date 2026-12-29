@@ -45,6 +45,7 @@ def main():
         "--log-level=WARN",
         f"--icon={ICON_FILE}",
         f"--add-data={BASE_DIR / 'templates'}{os.pathsep}templates",
+        f"--additional-hooks-dir={BASE_DIR / 'build_hooks'}",
         "--collect-all=customtkinter",
         "--collect-all=rapidocr",
         "--collect-all=onnxruntime",
