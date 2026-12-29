@@ -3,7 +3,7 @@
 One cycle:
   1. Fresh Google login (account slot on the emulator) -> onboarding:
      welcome popup -> quit tutorial via pause -> nickname -> all popups/OK.
-  2. Pet phase: hatch the 20-crystal S egg up to 5 times (100 crystals max).
+  2. Pet phase: hatch the 20-crystal S egg up to 6 times (120 crystals max).
      Stop the phase only if the target pet (Tater Trader / "ขนมปังเหมาเหมด") appears.
   3. Treasure phase (only after the target pet was found):
      5 free tickets -> first 25-crystal single -> 6+1 bundles (119, or 108
@@ -33,7 +33,7 @@ from runtime_paths import APP_DIR
 # ---------------------------------------------------------------------------
 START_CRYSTALS = 320          # 300 login crystals + 20 from the day-1 bonus
 PET_EGG_COST = 20             # S-grade pet egg (20 crystals)
-PET_MAX_PULLS = 5             # 100 crystals budget on the pet
+PET_MAX_PULLS = 6             # 120 crystals budget on the pet (6 x 20)
 FREE_TREASURE_TICKETS = 5     # from the welcome gift
 FIRST_SINGLE_COST = 25        # first Supreme single draw costs 25
 SINGLE_COST = 20              # discounted single after the first draw

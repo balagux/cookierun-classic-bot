@@ -66,6 +66,13 @@ class RerollBudgetTests(unittest.TestCase):
         bot.pet_pulls = 5
         self.assertEqual(bot.crystals_left, 195)
 
+    def test_pet_budget_is_120_crystals(self):
+        self.assertEqual(reroll.PET_MAX_PULLS, 6)
+        self.assertEqual(reroll.PET_EGG_COST * reroll.PET_MAX_PULLS, 120)
+        bot = _make_bot()
+        bot.pet_pulls = reroll.PET_MAX_PULLS
+        self.assertEqual(bot.crystals_left, 320 - 120)
+
     def test_pet_hatch_taps_egg_and_counts_pull_only_on_result(self):
         bot = _make_bot(bank=_FakeBank(pet_score=0.2))
         bot.phase = "pet"
