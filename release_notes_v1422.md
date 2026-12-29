@@ -5,7 +5,7 @@ and memory-usage reductions across the GUI and workers.
 
 ## Added
 
-- **Reroll mode** (`reroll.py`, `--reroll`, 🎲 Reroll button): delete account → Google re-login → onboarding (skip tutorial, random nickname, dismiss all popups) → hatch S eggs up to 120 crystals (6 pulls) for Tater Trader (ขนมปังเหมาเหมด) → if found, spend 5 free tickets + remaining crystals on Supreme Treasure draws until Wreath + Sour Soda are both obtained → keep on success, otherwise delete and repeat. Handles the ~60s delete-confirm countdown, avoids double egg taps, and backs off automatically when login fails.
+- **Reroll mode** (`reroll.py`, `--reroll`, 🎲 Reroll button): delete account → Google re-login → onboarding (skip tutorial, random nickname, dismiss all popups) → hatch S eggs up to 80 crystals (4 pulls) for Tater Trader (ขนมปังเหมาเหมด) → if found, spend 5 free tickets, then 6+1 bundles (119, then the 108 redraw), then leftover singles (25/20) on Supreme Treasure draws until Wreath + Sour Soda are both obtained → keep on success, otherwise delete and repeat. Handles the ~60s delete-confirm countdown, avoids double egg taps, and backs off automatically when login fails.
 - **Auto add-friends worker** (`auto_friends.py`, `--add-friends`, 👥 button): opens the Friends popup, switches to the "เพื่อนใหม่" tab, sends "คำขอเป็นเพื่อน" row by row (skipping players whose friend list is full), refreshes recommendations until the list is empty (daily limit) or nothing is addable, then closes the popup. Thai templates live in `templates/friends/`.
 - GUI: Quick Actions rearranged to a 2×2 grid with the new "เพิ่มเพื่อนออโต้ / ADD FRIENDS" card; classic sidebar also gets the button.
 

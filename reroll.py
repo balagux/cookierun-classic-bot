@@ -3,11 +3,12 @@
 One cycle:
   1. Fresh Google login (account slot on the emulator) -> onboarding:
      welcome popup -> quit tutorial via pause -> nickname -> all popups/OK.
-  2. Pet phase: hatch the 20-crystal S egg up to 6 times (120 crystals max).
+  2. Pet phase: hatch the 20-crystal S egg up to 4 times (80 crystals max).
      Stop the phase only if the target pet (Tater Trader / "ขนมปังเหมาเหมด") appears.
   3. Treasure phase (only after the target pet was found):
-     5 free tickets -> first 25-crystal single -> 6+1 bundles (119, or 108
-     via the 10% redraw discount) -> 20-crystal singles until broke.
+     5 free tickets -> 6+1 bundles (119, then 108 via the 10% redraw
+     discount: 119 + 108 = 227 fits the 240 crystals left after 4 pet pulls)
+     -> 25-crystal single -> 20-crystal singles until broke.
      Need both target treasures: Wreath ("มงกุฎขนนกลอเรลแห่งชัยชนะ") and
      Sour Soda ("กระป๋องเปรี้ยว").
   4. Success -> stop and keep the account logged in.  Otherwise delete the
@@ -33,7 +34,7 @@ from runtime_paths import APP_DIR
 # ---------------------------------------------------------------------------
 START_CRYSTALS = 320          # 300 login crystals + 20 from the day-1 bonus
 PET_EGG_COST = 20             # S-grade pet egg (20 crystals)
-PET_MAX_PULLS = 6             # 120 crystals budget on the pet (6 x 20)
+PET_MAX_PULLS = 4             # 80 crystals budget on the pet (4 x 20)
 FREE_TREASURE_TICKETS = 5     # from the welcome gift
 FIRST_SINGLE_COST = 25        # first Supreme single draw costs 25
 SINGLE_COST = 20              # discounted single after the first draw
@@ -750,22 +751,21 @@ class RerollBot:
             self.awaiting_draw_result = True
             log(f"treasure draw: free ticket ({self.tickets_left} tickets left)")
             self._tap(*COORDS["treasure_draw_single"], after=0.95)
-        elif not self.first_single_done:
-            if crystals >= FIRST_SINGLE_COST:
-                self.first_single_done = True
-                self.crystal_spent += FIRST_SINGLE_COST
-                self.awaiting_draw = "single"
-                self.awaiting_draw_result = True
-                log(f"treasure draw: first crystal single (-{FIRST_SINGLE_COST}, left={self.crystals_left})")
-                self._tap(*COORDS["treasure_draw_single"], after=0.95)
-            else:
-                return self._finish_treasure_if_done()
         elif crystals >= BUNDLE_COST:
+            # Crystals go to the 6+1 bundle first (119, then the 108 redraw on
+            # its summary): 119 + 108 = 227 fits the 240 left after 4 pet pulls.
             self.crystal_spent += BUNDLE_COST
             self.awaiting_draw = "bundle"
             self.awaiting_draw_result = True
             log(f"treasure draw: 6+1 bundle (-{BUNDLE_COST}, left={self.crystals_left})")
             self._tap(*COORDS["treasure_draw_bundle"], after=1.2)
+        elif not self.first_single_done and crystals >= FIRST_SINGLE_COST:
+            self.first_single_done = True
+            self.crystal_spent += FIRST_SINGLE_COST
+            self.awaiting_draw = "single"
+            self.awaiting_draw_result = True
+            log(f"treasure draw: first crystal single (-{FIRST_SINGLE_COST}, left={self.crystals_left})")
+            self._tap(*COORDS["treasure_draw_single"], after=0.95)
         elif crystals >= SINGLE_COST:
             self.crystal_spent += SINGLE_COST
             self.awaiting_draw = "single"

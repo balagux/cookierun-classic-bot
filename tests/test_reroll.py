@@ -66,12 +66,12 @@ class RerollBudgetTests(unittest.TestCase):
         bot.pet_pulls = 5
         self.assertEqual(bot.crystals_left, 195)
 
-    def test_pet_budget_is_120_crystals(self):
-        self.assertEqual(reroll.PET_MAX_PULLS, 6)
-        self.assertEqual(reroll.PET_EGG_COST * reroll.PET_MAX_PULLS, 120)
+    def test_pet_budget_is_80_crystals(self):
+        self.assertEqual(reroll.PET_MAX_PULLS, 4)
+        self.assertEqual(reroll.PET_EGG_COST * reroll.PET_MAX_PULLS, 80)
         bot = _make_bot()
         bot.pet_pulls = reroll.PET_MAX_PULLS
-        self.assertEqual(bot.crystals_left, 320 - 120)
+        self.assertEqual(bot.crystals_left, 320 - 80)
 
     def test_pet_hatch_taps_egg_and_counts_pull_only_on_result(self):
         bot = _make_bot(bank=_FakeBank(pet_score=0.2))
@@ -118,8 +118,8 @@ class RerollTreasureTests(unittest.TestCase):
         bot.nickname_done = True
         return bot
 
-    def test_treasure_spend_order_tickets_then_first_single_then_bundles(self):
-        bot = self._treasure_bot(pet_pulls=1)  # 300 crystals left
+    def test_treasure_spend_order_tickets_then_bundles_then_redraw_then_singles(self):
+        bot = self._treasure_bot(pet_pulls=4)  # 240 crystals left
         screen = object()
 
         # 5 free tickets -> single draw button each time
@@ -133,32 +133,46 @@ class RerollTreasureTests(unittest.TestCase):
         self.assertEqual(bot.tickets_left, 0)
         self.assertEqual(bot.crystal_spent, 0)
 
-        # First crystal single costs 25
+        # First crystal spend is the 6+1 bundle (119) instead of a single.
         bot.awaiting_draw_result = False
         bot._handle_treasure_draw(screen)
-        self.assertTrue(bot.first_single_done)
-        self.assertEqual(bot.crystal_spent, 25)
-        self.assertEqual(bot._taps[-1], reroll.COORDS["treasure_draw_single"])
+        self.assertEqual(bot._taps[-1], reroll.COORDS["treasure_draw_bundle"])
+        self.assertEqual(bot.awaiting_draw, "bundle")
+        self.assertEqual(bot.crystal_spent, 119)
+        self.assertEqual(bot.crystals_left, 121)
         bot._taps.clear()
 
-        # 275 left -> bundle (119) -> 156 -> bundle (119) -> 37 -> single (20) -> 17
-        for _ in range(2):
-            bot.awaiting_draw_result = False
-            bot._handle_treasure_draw(screen)
-            self.assertEqual(bot._taps[-1], reroll.COORDS["treasure_draw_bundle"])
-            bot._taps.clear()
-        bot.awaiting_draw_result = False
-        bot._handle_treasure_draw(screen)
-        self.assertEqual(bot._taps[-1], reroll.COORDS["treasure_draw_single"])
-        self.assertEqual(bot.crystal_spent, 25 + 119 + 119 + 20)
-        self.assertEqual(bot.crystals_left, 17)
+        # Summary offers the 10% redraw (108): 121 -> 13 crystals, then broke.
+        bot.awaiting_draw_result = True
+        bot._handle_bundle_summary()
+        self.assertTrue(bot.awaiting_draw_result)
+        self.assertEqual(bot._taps[-1], reroll.COORDS["treasure_summary_redraw"])
+        self.assertEqual(bot.crystal_spent, 119 + reroll.BUNDLE_REDRAW_COST)
+        self.assertEqual(bot.crystals_left, 13)
         bot._taps.clear()
-
-        # Broke and targets missing -> cleanup (delete account path)
         bot.awaiting_draw_result = False
+        bot.awaiting_draw = None
         self.assertIsNone(bot._handle_treasure_draw(screen))
         self.assertEqual(bot.phase, "treasure_cleanup")
         self.assertEqual(bot._taps, [])
+
+        # If the pet came earlier (more crystals left), the remainder goes to
+        # the first 25-crystal single and then 20-crystal singles.
+        bot2 = self._treasure_bot(pet_pulls=1)  # 300 crystals left
+        bot2.tickets_left = 0
+        bot2.crystal_spent = 119 + reroll.BUNDLE_REDRAW_COST  # 73 left
+        bot2.awaiting_draw_result = False
+        bot2._handle_treasure_draw(screen)
+        self.assertTrue(bot2.first_single_done)
+        self.assertEqual(bot2.crystal_spent, 119 + 108 + 25)
+        self.assertEqual(bot2.crystals_left, 48)
+        self.assertEqual(bot2._taps[-1], reroll.COORDS["treasure_draw_single"])
+        bot2._taps.clear()
+        bot2.awaiting_draw_result = False
+        bot2._handle_treasure_draw(screen)
+        self.assertEqual(bot2.crystal_spent, 119 + 108 + 25 + 20)
+        self.assertEqual(bot2.crystals_left, 28)
+        self.assertEqual(bot2._taps[-1], reroll.COORDS["treasure_draw_single"])
 
     def test_treasure_success_when_all_targets_and_pet_owned(self):
         bot = self._treasure_bot(pet_pulls=1)
@@ -177,8 +191,8 @@ class RerollTreasureTests(unittest.TestCase):
         self.assertEqual(bot.crystal_spent, 119 + reroll.BUNDLE_REDRAW_COST)
 
     def test_bundle_summary_closes_when_not_enough_crystals_or_done(self):
-        bot = self._treasure_bot(pet_pulls=5)  # 220 left
-        bot.crystal_spent = 150  # 70 left < 108
+        bot = self._treasure_bot(pet_pulls=4)  # 240 left
+        bot.crystal_spent = 150  # 90 left < 108
         bot.awaiting_draw_result = True
         bot.awaiting_draw = "bundle"
         bot._handle_bundle_summary()
