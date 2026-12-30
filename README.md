@@ -3,7 +3,7 @@
 โปรแกรมช่วยจัดการรอบ CookieRun Classic บน Windows ผ่าน ADB และ OpenCV โดยเน้นเมนูที่จำเป็น:
 เชื่อมต่อเกม เลือกซื้อไอเทม และสั่ง START/STOP บอทจากหน้าต่างขนาดกะทัดรัด
 
-> เวอร์ชันปัจจุบัน: **1.4.24**
+> เวอร์ชันปัจจุบัน: **1.4.25**
 >
 > โปรแกรมนี้เป็นโครงการทดลองด้าน Automation และ Computer Vision การใช้งานกับบัญชีจริง
 > อาจขัดกับข้อกำหนดของเกม ผู้ใช้ต้องรับผิดชอบความเสี่ยงด้วยตนเอง
@@ -11,6 +11,13 @@
 > 📖 **คู่มือเริ่มไอดีใหม่ / รีรอลสมบัติ / เซ็ตฟาร์มเงิน &amp; ออโต้รัน:** https://balagux.github.io/cookierun-classic-bot/
 
 > ℹ️ **หมายเหตุ (28 ธ.ค. 2026):** ถอดฟีเจอร์แจ้งเตือน Telegram ออกแล้ว (ลบ `notifier.py`, แท็บ/ปุ่มใน GUI, การส่งสรุปในบอท และค่า `TELEGRAM_*` ใน `config.py`)
+
+## Release 1.4.25
+
+- เพิ่ม **template ภาษาไทย** ให้ฟังก์ชันเดิมของบอทใช้กับเกมภาษาไทยได้: Main Menu, หน้า pre-run `ซื้อบูสเตอร์`, Result (`ผลการแข่งขัน`), `อัปเลเวล`, `โบนัสประจำวัน`, `ประกาศ` (News + ปุ่ม X), ป๊อปอัป `ได้เข้าร่วมการแข่งขันลีกแล้ว`, `ขอแสดงความยินดี!`, ปุ่ม `ตกลง`, แบนเนอร์บูสต์สุ่มทั้ง 11 แบบ, ปุ่ม `เพิ่มเพื่อน`, กล่องข้อความว่าง (`ยังไม่มีหัวใจ...`)
+- ขยาย detection region ให้รองรับทั้ง template อังกฤษเดิมและไทย (PURCHASE_ITEM, GAME_COMPLETE, ENTER_LEAGUE, DAILY_CHECKIN, CONFIRM_SEND_LIFE, RANDOM_BOOST, FRIEND_BOTTOM_LEADERBOARD)
+- ทดสอบกับเกมจริง: `detect_stage` จับ MAINMENU / PURCHASE_ITEM / GAME_COMPLETE / GAME_START / ENTER_LEAGUE / LEVEL_UP / DAILY_CHECKIN / NEWS / CONGRATULATIONS ได้ถูกต้องระหว่างเล่นจริงหลายรอบ
+- Full automated suite: **230 tests passed**
 
 ## Release 1.4.24
 
@@ -213,6 +220,15 @@ python main.py --add-friends --device-ip 127.0.0.1 --device-port 5555
 - Template อยู่ใน `templates/friends/` — ภาพดีบัก (เช่น ป๊อปอัปแปลกปลอมที่ขวางอยู่) จะถูกบันทึกใน `friends_results/` (ไม่อยู่ใน git)
 - โควตาคำขอเป็นเพื่อนของเกมมีจำกัดต่อวัน (ทดสอบจริงส่งได้ราว 33 คำขอ แล้วรายชื่อเพื่อนใหม่จะว่างจนถึงรอบวันถัดไป)
 - **คำเตือน:** การเพิ่มเพื่อนอัตโนมัติเป็นการใช้โปรแกรมช่วยเล่น ซึ่งขัดข้อกำหนดของเกมและอาจทำให้บัญชีถูกจำกัด — ใช้ด้วยความเสี่ยงของคุณเอง
+
+## เกมภาษาไทย (Thai UI templates)
+
+เกมเวอร์ชันไทยใช้ข้อความไทย ทำให้ template ภาษาอังกฤษชุดเดิมไม่ match (เช่น "Friends", "Confirm", "Result") บอทจึงมี **template ไทยเพิ่มเป็นตัวเลือก** ใน `config.py` โดยระบบเดิมรองรับหลายไฟล์ต่อ stage/ฟีเจอร์อยู่แล้ว (auto-match ทั้ง EN/TH ไม่ต้องสลับภาษา):
+
+- Main Menu (`เพื่อน`), หน้า pre-run `ซื้อบูสเตอร์`, Result `ผลการแข่งขัน`, ป๊อปอัป `อัปเลเวล`, `โบนัสประจำวัน`, `ประกาศ` (News), ป๊อปอัป `ได้เข้าร่วมการแข่งขันลีกแล้ว`, `ขอแสดงความยินดี!`, ปุ่มเขียว `ตกลง`
+- แบนเนอร์บูสต์สุ่มทั้ง 11 แบบ (`BOOST_*_TH_1.png`), ปุ่ม `เพิ่มเพื่อน` ในแผงเพื่อน, กล่องข้อความสถานะหัวใจว่าง (`NO_LIVES_TO_RECEIVE_TH_1.png`)
+- ไอเทม Fast Start (`GAME_START`) และปุ่มใช้บูสต์ใช้ template ไอคอนเดิมได้ (ไม่ขึ้นกับภาษา)
+- ที่ยังไม่มี template ไทย: Mystery Box, Relic, Daily Treasure, League/Previous rank results, Overtake, Party Run, Too Many Treasures, Connection Lost, Inactive, Anti-Bot (ใช้ heuristic เดิม) และหน้าฝั่งเพื่อน/หัวใจแบบใหม่ (ปุ่ม ON ในแผงเพื่อน)
 
 ## การใช้แรม (RAM)
 
