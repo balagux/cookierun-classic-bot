@@ -20,7 +20,12 @@ This build makes the original bot functions work with the **Thai game client** b
 
 ## Build artifacts
 
-- `dist\CookieRunClassicBot.exe`
-- `installer\CookieRunClassicBot-Setup.exe`
+- `dist\CookieRunClassicBot.exe` (122,848,371 bytes)
+- `installer\CookieRunClassicBot-Setup.exe` (124,586,903 bytes)
+
+SHA-256:
+- `dist\CookieRunClassicBot.exe`: `046D77EB668C799E6F778122EF9970AEE644184461508AA43F5DC4FB24DB7BDA`
+- `installer\CookieRunClassicBot-Setup.exe`: `5D4AD1B1DD7D60605AAACBB320F4341B441B66DACA62AF6E4F80A560D1D61A79`
 
 Installer ProductVersion: **1.4.25**.
+Packaged EXE smoke test: `--check-connection` exited 0 against the live emulator; GUI launch remained alive after 9 seconds and was terminated intentionally after verification.
